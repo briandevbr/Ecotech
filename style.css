@@ -32,14 +32,10 @@ body {
 }
 
 header {
-    display: flex;
     padding: 16px 24px;
-    margin-right: auto;
-    width: 100%;
     background-color: #161817;
     border-bottom: 1px solid #262928;
     flex-shrink: 0;
-    justify-content: space-between;
 }
 
 .brand-link {
@@ -120,55 +116,21 @@ header h1 {
     cursor: pointer;
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-.perguntas button:hover {
-    background-color: #107335;
-}
-
-.globe-container {
-    width: 100%;
-    min-height: 360px;
-    overflow: hidden;
-}
-
-.globe-container iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-    display: block;
-}
-=======
-=======
->>>>>>> origin/main
 .perguntas input:disabled,
 .perguntas button:disabled {
     opacity: 0.6;
     cursor: not-allowed;
 }
 
-<<<<<<< HEAD
->>>>>>> origin/main
-=======
->>>>>>> origin/main
 .respostas {
     margin-top: 20px;
     padding: 16px;
     background-color: #091b0f;
     border-radius: 8px;
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> origin/main
 }
 
 .respostas:empty {
     display: none;
-<<<<<<< HEAD
->>>>>>> origin/main
-=======
->>>>>>> origin/main
 }
 
 /* Globo sem moldura e com escala inicial maior */
@@ -273,70 +235,12 @@ header h1 {
 
 .infobtn:hover {
     background-color: rgba(255, 255, 255, 0.14);
-    transform: translateY(-6px);
-    transition: 0.2s;
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-footer {
-    padding: 24px;
-    background-color: #161817;
-    border-bottom: 1px solid #262928;
-    flex-shrink: 0;
-}
-footer a {
-    text-decoration: none;
-    color: white;
-    padding: 24px;
-}
-
-footer a:hover {
-    transform: translateY(10px);
-    transition: 0.2s;
-    color: #dedede;
-}
-
-=======
->>>>>>> origin/main
-=======
->>>>>>> origin/main
 /* DESKTOP (a partir de 768px): esquerda rola normalmente + aside do globo fica fixo */
 @media (min-width: 768px) {
     .main-container {
         grid-template-columns: 1fr 1.2fr;
-<<<<<<< HEAD
-<<<<<<< HEAD
-        grid-template-rows: auto auto 1fr;
-        align-items: start;
-        padding: 32px;
-    }
-
-    .text-content {
-        grid-column: 1;
-        grid-row: 1;
-    }
-
-    .perguntas {
-        grid-column: 1;
-        grid-row: 2;
-    }
-
-    .respostas {
-        grid-column: 1;
-        grid-row: 3;
-        margin-top: 8px;
-        /* Deixa a página rolar normalmente em vez de prender só aqui dentro */
-        max-height: none;
-        overflow-y: visible;
-    }
-
-    .globe-container {
-        grid-column: 2;
-        grid-row: 1 / 4;
-        position: sticky;
-        top: 32px; /* acompanha a rolagem da esquerda sem sair da tela */
-=======
         grid-template-rows: auto auto auto 1fr;
         align-items: start;
         padding: 32px;
@@ -347,18 +251,6 @@ footer a:hover {
         grid-row: 1;
     }
 
-=======
-        grid-template-rows: auto auto auto 1fr;
-        align-items: start;
-        padding: 32px;
-    }
-
-    .text-content {
-        grid-column: 1;
-        grid-row: 1;
-    }
-
->>>>>>> origin/main
     .perguntas {
         grid-column: 1;
         grid-row: 2;
@@ -382,10 +274,6 @@ footer a:hover {
         grid-row: 1 / 5;
         position: sticky;
         top: 32px;
-<<<<<<< HEAD
->>>>>>> origin/main
-=======
->>>>>>> origin/main
         height: calc(100dvh - 64px);
         min-height: 450px;
         overflow: hidden;

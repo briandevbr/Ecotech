@@ -25,7 +25,7 @@
             <a href=""><i class="fa-regular fa-sun"></i></a>
         </header>
 
-        <main class="main-container">
+        <main id="app" class="main-container">
             <section class="text-content" aria-labelledby="sobre-titulo">
                 <h2 id="sobre-titulo">Apresentação</h2>
                 <p>
@@ -51,6 +51,7 @@
                     Estudantes, professores, famílias e todos os interessados em sustentabilidade.
                 </p>
             </section>
+<<<<<<< HEAD
             <section id="chat-messages" class="respostas" aria-live="polite"></section>
             <form id="chat-form" class="perguntas" aria-label="Formulário de perguntas">
                 <input
@@ -62,6 +63,43 @@
                 />
                 <button type="submit">Enviar</button>
             </form>
+=======
+
+            <section id="chat-messages" ref="chatMessagesRef" class="respostas" aria-live="polite">
+                <div
+                    v-for="msg in messages"
+                    :key="msg.id"
+                    :class="['message-group', msg.sender]"
+                >
+                    <span class="message-label">{{ msg.label }}</span>
+                    <div :class="['message', msg.sender]">{{ msg.text }}</div>
+                </div>
+            </section>
+>>>>>>> origin/main
+
+            <form
+                id="chat-form"
+                class="perguntas"
+                aria-label="Formulário de perguntas"
+                @submit.prevent="handleSubmit"
+            >
+                <label for="user-input" class="sr-only">
+                    Digite sua dúvida sobre meio ambiente
+                </label>
+                <input
+                    id="user-input"
+                    ref="userInputRef"
+                    type="text"
+                    v-model="userInput"
+                    placeholder="Digite sua dúvida sobre meio ambiente..."
+                    autocomplete="off"
+                    :disabled="isSending"
+                    required
+                />
+                <button type="submit" :disabled="isSending || !userInput.trim()">
+                    {{ isSending ? "Pensando..." : "Enviar" }}
+                </button>
+            </form>
 
             <aside class="globe-container" aria-label="Globo interativo">
                 <iframe
@@ -69,22 +107,26 @@
                     title="Globo interativo sobre o planeta Terra"
                     loading="lazy"
                     allowfullscreen
-                    scrolling="no"
                 ></iframe>
             </aside>
 
             <div class="info-action">
                 <a href="./assets/infopage.html" class="infobtn"
-                    >Conheça mais sobre o Meio Ambiente.</a
-                >
+                    >Conheça mais sobre o Meio Ambiente.</a>
             </div>
         </main>
 
+<<<<<<< HEAD
         <footer>
             <a href="https://github.com/briandevbr/Ecotech">Repositório</a>
         </footer>
 
         <script src="./assets/js/config.js" defer></script>
         <script src="./assets/js/ai.js" defer></script>
+=======
+        <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+        <script src="./assets/js/config.js"></script>
+        <script type="module" src="./assets/js/app.js"></script>
+>>>>>>> origin/main
     </body>
 </html>

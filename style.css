@@ -121,6 +121,7 @@ header h1 {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 .perguntas button:hover {
     background-color: #107335;
 }
@@ -138,12 +139,17 @@ header h1 {
     display: block;
 }
 =======
+=======
+>>>>>>> origin/main
 .perguntas input:disabled,
 .perguntas button:disabled {
     opacity: 0.6;
     cursor: not-allowed;
 }
 
+<<<<<<< HEAD
+>>>>>>> origin/main
+=======
 >>>>>>> origin/main
 .respostas {
     margin-top: 20px;
@@ -151,11 +157,17 @@ header h1 {
     background-color: #091b0f;
     border-radius: 8px;
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> origin/main
 }
 
 .respostas:empty {
     display: none;
+<<<<<<< HEAD
+>>>>>>> origin/main
+=======
 >>>>>>> origin/main
 }
 
@@ -266,6 +278,7 @@ header h1 {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 footer {
     padding: 24px;
     background-color: #161817;
@@ -286,10 +299,13 @@ footer a:hover {
 
 =======
 >>>>>>> origin/main
+=======
+>>>>>>> origin/main
 /* DESKTOP (a partir de 768px): esquerda rola normalmente + aside do globo fica fixo */
 @media (min-width: 768px) {
     .main-container {
         grid-template-columns: 1fr 1.2fr;
+<<<<<<< HEAD
 <<<<<<< HEAD
         grid-template-rows: auto auto 1fr;
         align-items: start;
@@ -331,6 +347,18 @@ footer a:hover {
         grid-row: 1;
     }
 
+=======
+        grid-template-rows: auto auto auto 1fr;
+        align-items: start;
+        padding: 32px;
+    }
+
+    .text-content {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+>>>>>>> origin/main
     .perguntas {
         grid-column: 1;
         grid-row: 2;
@@ -354,6 +382,9 @@ footer a:hover {
         grid-row: 1 / 5;
         position: sticky;
         top: 32px;
+<<<<<<< HEAD
+>>>>>>> origin/main
+=======
 >>>>>>> origin/main
         height: calc(100dvh - 64px);
         min-height: 450px;

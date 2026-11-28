@@ -120,6 +120,7 @@ header h1 {
     cursor: pointer;
 }
 
+<<<<<<< HEAD
 .perguntas button:hover {
     background-color: #107335;
 }
@@ -136,11 +137,26 @@ header h1 {
     border: none;
     display: block;
 }
+=======
+.perguntas input:disabled,
+.perguntas button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+>>>>>>> origin/main
 .respostas {
     margin-top: 20px;
     padding: 16px;
     background-color: #091b0f;
     border-radius: 8px;
+<<<<<<< HEAD
+=======
+}
+
+.respostas:empty {
+    display: none;
+>>>>>>> origin/main
 }
 
 /* Globo sem moldura e com escala inicial maior */
@@ -158,6 +174,7 @@ header h1 {
     border: none;
     background: transparent;
     display: block;
+    overflow: hidden;
     transform: scale(1.25);
     transform-origin: center center;
 }
@@ -217,6 +234,10 @@ header h1 {
     border-bottom-left-radius: 4px;
 }
 
+.info-action {
+    margin-top: 8px;
+}
+
 .infobtn {
     display: inline-flex;
     align-items: center;
@@ -234,7 +255,7 @@ header h1 {
 }
 
 .infobtn::before {
-    content: '→';
+    content: "→";
     font-size: 1rem;
 }
 
@@ -244,6 +265,7 @@ header h1 {
     transition: 0.2s;
 }
 
+<<<<<<< HEAD
 footer {
     padding: 24px;
     background-color: #161817;
@@ -262,10 +284,13 @@ footer a:hover {
     color: #dedede;
 }
 
+=======
+>>>>>>> origin/main
 /* DESKTOP (a partir de 768px): esquerda rola normalmente + aside do globo fica fixo */
 @media (min-width: 768px) {
     .main-container {
         grid-template-columns: 1fr 1.2fr;
+<<<<<<< HEAD
         grid-template-rows: auto auto 1fr;
         align-items: start;
         padding: 32px;
@@ -295,6 +320,41 @@ footer a:hover {
         grid-row: 1 / 4;
         position: sticky;
         top: 32px; /* acompanha a rolagem da esquerda sem sair da tela */
+=======
+        grid-template-rows: auto auto auto 1fr;
+        align-items: start;
+        padding: 32px;
+    }
+
+    .text-content {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .perguntas {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .respostas {
+        grid-column: 1;
+        grid-row: 3;
+        margin-top: 8px;
+        max-height: none;
+        overflow-y: visible;
+    }
+
+    .info-action {
+        grid-column: 1;
+        grid-row: 4;
+    }
+
+    .globe-container {
+        grid-column: 2;
+        grid-row: 1 / 5;
+        position: sticky;
+        top: 32px;
+>>>>>>> origin/main
         height: calc(100dvh - 64px);
         min-height: 450px;
         overflow: hidden;

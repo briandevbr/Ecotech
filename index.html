@@ -110,12 +110,8 @@
             </form>
 
             <aside class="globe-container" aria-label="Globo interativo">
-                <iframe
-                    src="https://vasturiano.github.io/three-globe/example/custom-material/"
-                    title="Globo interativo sobre o planeta Terra"
-                    loading="lazy"
-                    allowfullscreen
-                ></iframe>
+                <div ref="globoRef" class="globo"></div>
+                <p class="globo-dica">Clique em um ponto para perguntar sobre ele</p>
             </aside>
 
             <div class="info-action">
@@ -130,6 +126,7 @@
         </footer>
 
         <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+        <script src="https://unpkg.com/globe.gl@2.46.2/dist/globe.gl.min.js"></script>
         <script src="./assets/js/config.js"></script>
         <script type="module" src="./assets/js/app.js"></script>
     </body>

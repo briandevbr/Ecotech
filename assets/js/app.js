@@ -1,6 +1,7 @@
 import { sendToGemini, validarCooldown } from "./ai.js";
+import { iniciarGlobo } from "./globo.js";
 
-const { createApp, ref, reactive, nextTick } = Vue;
+const { createApp, ref, reactive, nextTick, onMounted } = Vue;
 
 createApp({
   setup() {
@@ -9,6 +10,7 @@ createApp({
     const messages = ref([]);
     const chatMessagesRef = ref(null);
     const userInputRef = ref(null);
+    const globoRef = ref(null);
 
     async function scrollToBottom() {
       await nextTick();
@@ -30,6 +32,15 @@ createApp({
       userInput.value = texto;
       handleSubmit();
     }
+
+    // Pergunta vinda de um ponto do globo: envia e rola a tela até o chat
+    function perguntarPeloGlobo(pergunta) {
+      usarSugestao(pergunta);
+      userInputRef.value?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // Monta o globo depois que o Vue terminou de desenhar a página
+    onMounted(() => iniciarGlobo(globoRef.value, perguntarPeloGlobo));
 
     async function handleSubmit() {
       const text = userInput.value.trim();
@@ -92,7 +103,8 @@ createApp({
       userInputRef,
       handleSubmit,
       sugestoes,
-      usarSugestao
+      usarSugestao,
+      globoRef
     };
   }
 }).mount("#app");

@@ -379,24 +379,77 @@ header h1 {
     display: none;
 }
 
-/* Globo sem moldura e com escala inicial maior */
+/* ---------- Globo ---------- */
 .globe-container {
+    position: relative;
     width: 100%;
     min-height: 360px;
-    background: transparent;
     overflow: hidden;
 }
 
-.globe-container iframe {
-    width: 100%;
-    height: 100%;
-    min-height: 360px;
-    border: none;
-    background: transparent;
-    display: block;
-    overflow: hidden;
-    transform: scale(1.25);
-    transform-origin: center center;
+.globo {
+    position: absolute;
+    inset: 0;
+    cursor: grab;
+}
+
+.globo:active {
+    cursor: grabbing;
+}
+
+/* Bolinha clicável de cada lugar */
+.globo-ponto {
+    position: relative;
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    background: #000;
+    font-family: inherit;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+/* Nome do lugar, logo acima da bolinha */
+.globo-ponto__nome {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 3px 7px;
+    border: 1px solid var(--line);
+    background: rgba(0, 0, 0, 0.7);
+    color: var(--text);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition:
+        background 0.3s,
+        color 0.3s;
+}
+
+.globo-ponto:hover .globo-ponto__nome,
+.globo-ponto:focus-visible .globo-ponto__nome {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #000;
+}
+
+.globo-dica {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 12px;
+    text-align: center;
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    pointer-events: none;
 }
 
 /* Mensagens */

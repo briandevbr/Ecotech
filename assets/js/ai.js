@@ -2,7 +2,11 @@
 const API_KEY = window.CONFIG?.GEMINI_API_KEY;
 
 // [PROTEÇÃO 1] Fallback de modelos gratuitos com cotas separadas
-const MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-flash-latest'];
+// O "lite" vem primeiro porque é o mais rápido para responder
+const MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-flash-latest'];
+
+// [PROTEÇÃO 6] Tempo máximo de espera por modelo antes de tentar o próximo (25 segundos)
+const TEMPO_LIMITE_MS = 25000;
 
 const systemInstruction = {
     parts: [
@@ -72,9 +76,12 @@ export async function sendToGemini(promptText) {
         const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${API_KEY}`;
 
         for (let attempt = 1; attempt <= 2; attempt++) {
+            const controle = new AbortController();
+            const cronometro = setTimeout(() => controle.abort(), TEMPO_LIMITE_MS);
             try {
                 const response = await fetch(endpoint, {
                     method: 'POST',
+                    signal: controle.signal,
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         system_instruction: systemInstruction,
@@ -124,8 +131,15 @@ export async function sendToGemini(promptText) {
                 // Se for outro erro (ex: modelo indisponível), pula para o próximo modelo da lista
                 break;
             } catch (err) {
+                if (err.name === 'AbortError') {
+                    lastErrorMessage =
+                        'A IA demorou demais para responder. Tente novamente em instantes.';
+                    break; // desiste deste modelo e passa para o próximo da lista
+                }
                 lastErrorMessage =
                     'Falha de conexão com a internet. Verifique sua rede e tente novamente.';
+            } finally {
+                clearTimeout(cronometro);
             }
         }
     }

@@ -1,3 +1,4 @@
+
 <div align="center">
 
 # 🌱 EcoTech
@@ -143,9 +144,6 @@ falha de rede    → Falha de conexão com a internet. Verifique sua rede e tent
 
 ## 📋 Requisitos
 
-<details>
-<summary>Clique para ver os detalhes</summary>
-
 ### Funcionais
 
 - **RF01:** permitir que o usuário envie uma pergunta.
@@ -160,12 +158,7 @@ falha de rede    → Falha de conexão com a internet. Verifique sua rede e tent
 - **RNF02:** layout adaptável a celular e computador.
 - **RNF03:** intervalo mínimo de 2 segundos entre perguntas.
 
-</details>
-
 ## 📰 Regras de negócio
-
-<details>
-<summary>Clique para ver os detalhes</summary>
 
 - **RN01:** responder apenas sobre meio ambiente e sustentabilidade.
 - **RN02:** usar português claro, acessível e educativo.
@@ -174,8 +167,6 @@ falha de rede    → Falha de conexão com a internet. Verifique sua rede e tent
 - **RN05:** não inventar dados e avisar quando não tiver certeza.
 
 Essas regras são instruções enviadas à IA, que pode não segui-las sempre.
-
-</details>
 
 ## ⚙️ Tecnologias
 
@@ -195,9 +186,6 @@ Essas regras são instruções enviadas à IA, que pode não segui-las sempre.
 O chat usa o **[Vue 3](https://vuejs.org/)**, adicionado por CDN, sem etapa de build. Ele deixa a interface reativa: as mensagens aparecem sozinhas na tela, o botão é bloqueado durante o envio e o chat rola até a resposta.
 
 ## 🗂️ Estrutura do projeto
-
-<details>
-<summary>Clique para ver os detalhes</summary>
 
 | Caminho | Descrição |
 |---|---|
@@ -243,12 +231,7 @@ O chat usa o **[Vue 3](https://vuejs.org/)**, adicionado por CDN, sem etapa de b
 └── 🎨 style.css
 ```
 
-</details>
-
 ## 🗄️ Modelo de dados
-
-<details>
-<summary>Clique para ver os detalhes</summary>
 
 O projeto não usa banco de dados. O histórico fica na memória do navegador e some ao recarregar a página.
 
@@ -262,8 +245,6 @@ O projeto não usa banco de dados. O histórico fica na memória do navegador e 
 ```
 
 <sub>Exemplo ilustrativo do formato.</sub>
-
-</details>
 
 ## 🎨 Wireframe
 

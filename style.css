@@ -1,3 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400&family=Montserrat:wght@300;400;500;700&display=swap');
+
+/* ---------- Variáveis ---------- */
+:root {
+    --bg: #000;
+    --text: #fff;
+    --muted: rgba(255, 255, 255, 0.72);
+    --line: rgba(255, 255, 255, 0.18);
+    --accent: #4ade80;
+    --font-serif: 'Bodoni Moda', 'Didot', 'Playfair Display', serif;
+    --font-sans: 'Montserrat', system-ui, -apple-system, sans-serif;
+}
+
+/* ---------- Base ---------- */
 *,
 *::before,
 *::after {
@@ -7,12 +21,31 @@
 }
 
 body {
-    background-color: #000;
-    color: #fff;
-    font-family: system-ui, -apple-system, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
     min-height: 100dvh;
     display: flex;
     flex-direction: column;
+}
+
+::selection {
+    background: var(--text);
+    color: #000;
+}
+
+/* Plano de fundo: preto com brilhos verde-escuros suaves só no lado esquerdo.
+   O lado direito (onde fica o globo) continua preto puro, como no original. */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 55% 50% at 0% 0%, rgba(22, 56, 36, 0.6), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 0% 100%, rgba(16, 40, 27, 0.5), transparent 70%);
 }
 
 /* Utilitário para leitores de tela */
@@ -28,17 +61,75 @@ body {
     border: 0;
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 4px;
+}
+
+/* ---------- Animações de entrada ---------- */
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+header {
+    animation: fade-in 1.2s ease-out both;
+}
+.text-content {
+    animation: fade-in 1.2s ease-out 0.2s both;
+}
+.message-group {
+    animation: fade-up 0.4s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    header,
+    .text-content,
+    .message-group {
+        animation: none;
+    }
+}
+
+/* ---------- Header ---------- */
 header {
     padding: 16px 24px;
-    background-color: #161817;
-    border-bottom: 1px solid #262928;
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--line);
     flex-shrink: 0;
+    display: flex;
+    align-items: center;
+}
+
+header::after {
+    content: 'Educação ambiental';
+    margin-left: auto;
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
 }
 
 .brand-link {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
     text-decoration: none;
 }
 
@@ -47,14 +138,13 @@ header {
     object-fit: contain;
 }
 
+/* "ECOTECH" pequeno, em maiúsculas e bem espaçado */
 header h1 {
-    font-size: 1.65rem;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    background: linear-gradient(90deg, #22c55e, #38bdf8);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--text);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
 }
 
 /* MOBILE FIRST */
@@ -66,28 +156,118 @@ header h1 {
     padding: 20px;
 }
 
-.text-content h2 {
-    font-size: 1.05rem;
-    margin-top: 14px;
-    margin-bottom: 6px;
-    color: #4ade80;
+/* ---------- Tipografia dos textos ---------- */
+/* Rótulo pequeno no topo, com linha (como "PART 2 ———") */
+.text-content::before {
+    content: 'Assistente';
+    display: block;
+    padding-bottom: 14px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
 }
 
+/* Título grande em serifa elegante (como "AMÉRICA") */
 .text-content h2:first-child {
-    margin-top: 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(2.4rem, 4.4vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--text);
+    margin: 0 0 1.5rem;
+    overflow-wrap: anywhere;
 }
 
+/* Demais títulos: rótulos pequenos, maiúsculos e bem espaçados */
+.text-content h2:not(:first-child) {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-top: 30px;
+    margin-bottom: 14px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+}
+
+/* Texto corrido: pequeno, cinza claro, com espaço entre as letras */
 .text-content p,
 .text-content li {
-    line-height: 1.5;
-    color: #e4e4e7;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.9;
+    letter-spacing: 0.06em;
+    color: var(--muted);
 }
 
-.text-content ul,
+.text-content p + p {
+    margin-top: 10px;
+}
+
+/* Primeiro parágrafo em serifa, como os títulos dos cartões da imagem */
+.text-content h2:first-child + p {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 400;
+    line-height: 1.55;
+    letter-spacing: 0.01em;
+    color: var(--text);
+}
+
+/* Lista com bolinha verde (como as etiquetas da imagem) */
+.text-content ul {
+    list-style: none;
+    padding: 0;
+}
+
+.text-content ul li {
+    position: relative;
+    padding-left: 22px;
+    margin-bottom: 6px;
+}
+
+.text-content ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.85em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+/* Lista numerada: 01, 02, 03... */
 .text-content ol {
-    padding-left: 20px;
+    list-style: none;
+    padding: 0;
+    counter-reset: passo;
 }
 
+.text-content ol li {
+    counter-increment: passo;
+    position: relative;
+    padding-left: 38px;
+    margin-bottom: 8px;
+}
+
+.text-content ol li::before {
+    content: counter(passo, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--text);
+}
+
+/* ---------- Campo de pergunta ---------- */
 .perguntas {
     display: flex;
     gap: 8px;
@@ -96,34 +276,63 @@ header h1 {
 
 .perguntas input {
     flex: 1;
-    padding: 10px 14px;
-    border-radius: 6px;
-    border: 1px solid #3f3f46;
-    background-color: #09090b;
-    color: #fff;
+    min-width: 0;
+    padding: 13px 16px;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 0.8125rem;
+    letter-spacing: 0.05em;
+    transition: border-color 0.3s;
+}
+
+.perguntas input::placeholder {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.perguntas input:focus {
+    outline: none;
+    border-color: var(--text);
 }
 
 .perguntas button {
-    padding: 10px 18px;
-    border: none;
-    border-radius: 6px;
-    background-color: #16a34a;
-    color: #fff;
-    font-weight: 600;
+    flex-shrink: 0;
+    padding: 13px 26px;
+    border: 1px solid var(--text);
+    border-radius: 0;
+    background: var(--text);
+    color: #000;
+    font: inherit;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
     cursor: pointer;
+    transition:
+        background 0.3s,
+        color 0.3s;
+}
+
+.perguntas button:hover:not(:disabled) {
+    background: transparent;
+    color: var(--text);
 }
 
 .perguntas input:disabled,
 .perguntas button:disabled {
-    opacity: 0.6;
+    opacity: 0.5;
     cursor: not-allowed;
 }
 
+/* ---------- Conversa ---------- */
 .respostas {
     margin-top: 20px;
     padding: 16px;
-    background-color: #091b0f;
-    border-radius: 8px;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: rgba(255, 255, 255, 0.03);
 }
 
 .respostas:empty {
@@ -156,7 +365,7 @@ header h1 {
     flex-direction: column;
     margin-top: 18px;
     padding-top: 12px;
-    border-top: 1px solid rgba(148, 163, 184, 0.35);
+    border-top: 1px solid var(--line);
 }
 
 .message-group:first-child {
@@ -166,45 +375,60 @@ header h1 {
 }
 
 .message-label {
-    font-size: 0.78rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.625rem;
     font-weight: 700;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
     margin-bottom: 6px;
+}
+
+.message-label::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
 }
 
 .message {
     max-width: 80%;
     padding: 12px 14px;
-    border-radius: 12px;
-    line-height: 1.5;
+    border-radius: 0;
+    font-size: 0.8125rem;
+    line-height: 1.7;
+    letter-spacing: 0.03em;
     white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 .message-group.user .message-label {
     align-self: flex-end;
-    color: #ffffff;
+    color: var(--text);
 }
 
 .message-group.user .message {
     align-self: flex-end;
-    background-color: #aaee39;
-    color: #09090b;
-    border-bottom-right-radius: 4px;
+    background: var(--text);
+    color: #000;
 }
 
 .message-group.bot .message-label {
     align-self: flex-start;
-    color: #b0e454;
+    color: var(--muted);
 }
 
 .message-group.bot .message {
     align-self: flex-start;
-    background-color: #e2e8f0;
-    color: #0f172a;
-    border-left: 4px solid #0f172a;
-    border-bottom-left-radius: 4px;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--accent);
 }
 
+/* ---------- Botão "Conheça mais" (estilo "EXPLORE MAIS →") ---------- */
 .info-action {
     margin-top: 8px;
 }
@@ -213,25 +437,54 @@ header h1 {
     display: inline-flex;
     align-items: center;
     gap: 12px;
-    padding: 14px 20px;
-    color: #fff;
-    font-size: 0.875rem;
+    padding: 0 0 6px;
+    color: var(--text);
+    font-size: 0.6875rem;
     font-weight: 700;
     text-decoration: none;
-    background-color: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 6px;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
     text-transform: uppercase;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.18em;
+    transition: border-color 0.3s;
 }
 
 .infobtn::before {
     content: '→';
+    order: 2;
     font-size: 1rem;
+    transition: transform 0.3s;
 }
 
 .infobtn:hover {
-    background-color: rgba(255, 255, 255, 0.14);
+    border-color: var(--text);
+}
+
+.infobtn:hover::before {
+    transform: translateX(4px);
+}
+
+/* ---------- Rodapé ---------- */
+footer {
+    padding: 20px 24px;
+    border-top: 1px solid var(--line);
+    flex-shrink: 0;
+}
+
+footer a {
+    color: var(--muted);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+footer a:hover {
+    color: var(--text);
 }
 
 /* DESKTOP (a partir de 768px): esquerda rola normalmente + aside do globo fica fixo */
@@ -275,21 +528,10 @@ header h1 {
         min-height: 450px;
         overflow: hidden;
     }
+}
 
-    footer {
-        padding: 24px;
-        background-color: #161817;
-        border-bottom: 1px solid #262928;
-        flex-shrink: 0;
-    }
-
-    footer a {
-        text-decoration: none;
-        color: white;
-        padding: 24px;
-    }
-
-    footer a:hover {
-        color: #dedede;
+@media (max-width: 500px) {
+    header::after {
+        display: none;
     }
 }

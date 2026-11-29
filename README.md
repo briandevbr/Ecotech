@@ -4,8 +4,6 @@
 
 **Plataforma educativa que responde dúvidas sobre meio ambiente com inteligência artificial**
 
-`HTML · CSS · JavaScript puro · sem build`
-
 **[🌐 Abrir a versão web](https://briandevbr.github.io/Ecotech/)**
 
 </div>
@@ -28,9 +26,10 @@ O **EcoTech** é uma plataforma web de educação ambiental que utiliza intelig�
 - [📋 Requisitos](#-requisitos)
 - [📰 Regras de negócio](#-regras-de-negócio)
 - [⚙️ Tecnologias](#️-tecnologias)
+- [🧩 Framework: Vue 3](#-framework-vue-3)
 - [🗂️ Estrutura do projeto](#️-estrutura-do-projeto)
 - [🗄️ Modelo de dados](#️-modelo-de-dados)
-- [🎨 Protótipo](#-protótipo)
+- [🎨 Wireframe](#-wireframe)
 - [🚀 Como executar](#-como-executar)
 - [🚧 Limitações](#-limitações)
 
@@ -65,9 +64,10 @@ Estudantes, professores, famílias e todos os interessados em sustentabilidade.
 - [ ] Botão "Menu" da página sobre a natureza
 - [ ] Botão de tema e área dos criadores, previstos no wireframe
 - [ ] Servidor intermediário para proteger a chave
-- [ ] Corrigir o ícone SVG do cabeçalho da página sobre a natureza
+- [x] Ícone do cabeçalho da página sobre a natureza corrigido
+- [x] Chat reativo com Vue 3 e rolagem automática
 
-**Progresso: 6 de 10 itens da lista**
+**Progresso: 8 de 11 itens da lista**
 
 ## 💬 Exemplos de perguntas
 
@@ -86,9 +86,19 @@ Perguntas fora do tema ambiental devem ser recusadas com educação pelo assiste
 flowchart LR
   A["index.html<br/>chat + globo"] -->|botão Conheça mais| B["infopage.html<br/>natureza"]
   B -->|Home| A
-  A --> C["ai.js"]
+  A --> V["app.js (Vue 3)"]
+  V --> C["ai.js"]
   C <--> D["API Gemini"]
+  B -.-> M["botão Menu<br/>sem ação"]
+  classDef done stroke:#2e7d4f,stroke-width:2px
+  classDef todo stroke-dasharray:5 5
+  class A,B,V,C,D done
+  class M todo
 ```
+
+<sub>Borda verde: existe no código · borda tracejada: ainda falta</sub>
+
+Na página inicial, o `app.js` usa o Vue 3 para mostrar as mensagens, bloquear o botão enquanto espera e rolar o chat até a resposta. Quem conversa com a API é o `ai.js`, que também guarda o histórico e trata os erros.
 
 ### Caminho de uma pergunta
 
@@ -117,7 +127,24 @@ flowchart TD
 | Antispam | Intervalo de 2 segundos entre perguntas |
 | Erros amigáveis | Traduz os códigos 400, 403, 429 e 503 para português |
 
+### Saídas reais do `ai.js`
+
+Obtidas com Node.js 22, simulando as respostas da API (sem chamar a IA):
+
+```text
+validarCooldown(2000)  1ª chamada   → true
+validarCooldown(2000)  logo depois  → false
+sem chave        → Erro de autenticação na chave da API. Verifique o arquivo config.js.
+erro 429         → Limite de perguntas atingido no momento. Aguarde alguns segundos e tente novamente.
+erro 503         → Os servidores de IA estão sobrecarregados agora. Tente novamente em instantes.
+erro 403         → Erro de autenticação na chave da API. Verifique o arquivo config.js.
+falha de rede    → Falha de conexão com a internet. Verifique sua rede e tente novamente.
+```
+
 ## 📋 Requisitos
+
+<details>
+<summary>Clique para ver os detalhes</summary>
 
 ### Funcionais
 
@@ -133,7 +160,12 @@ flowchart TD
 - **RNF02:** layout adaptável a celular e computador.
 - **RNF03:** intervalo mínimo de 2 segundos entre perguntas.
 
+</details>
+
 ## 📰 Regras de negócio
+
+<details>
+<summary>Clique para ver os detalhes</summary>
 
 - **RN01:** responder apenas sobre meio ambiente e sustentabilidade.
 - **RN02:** usar português claro, acessível e educativo.
@@ -143,11 +175,14 @@ flowchart TD
 
 Essas regras são instruções enviadas à IA, que pode não segui-las sempre.
 
+</details>
+
 ## ⚙️ Tecnologias
 
 - [HTML5](https://developer.mozilla.org/pt-BR/docs/Web/HTML): estrutura das duas páginas
 - [CSS3](https://developer.mozilla.org/pt-BR/docs/Web/CSS): Grid, Flexbox, media queries e animações com `@keyframes`
-- JavaScript puro: chat, [Fetch API](https://developer.mozilla.org/pt-BR/docs/Web/API/Fetch_API) e animações
+- [Vue 3](https://vuejs.org/) via CDN: interface reativa do chat
+- JavaScript (módulos ES): chat, [Fetch API](https://developer.mozilla.org/pt-BR/docs/Web/API/Fetch_API) e animações
 - [API Gemini](https://ai.google.dev/): respostas do assistente
 - [three-globe](https://github.com/vasturiano/three-globe): globo exibido por `iframe`
 - [Google Fonts](https://fonts.google.com/): Bodoni Moda e Montserrat na página sobre a natureza
@@ -155,7 +190,14 @@ Essas regras são instruções enviadas à IA, que pode não segui-las sempre.
 - Git e GitHub: versionamento
 - [Prettier](https://prettier.io/): formatação do código
 
+## 🧩 Framework: Vue 3
+
+O chat usa o **[Vue 3](https://vuejs.org/)**, adicionado por CDN, sem etapa de build. Ele deixa a interface reativa: as mensagens aparecem sozinhas na tela, o botão é bloqueado durante o envio e o chat rola até a resposta.
+
 ## 🗂️ Estrutura do projeto
+
+<details>
+<summary>Clique para ver os detalhes</summary>
 
 | Caminho | Descrição |
 |---|---|
@@ -163,8 +205,11 @@ Essas regras são instruções enviadas à IA, que pode não segui-las sempre.
 | `style.css` | Estilos da página inicial: tema escuro, mensagens do chat e layout em duas colunas a partir de 768px |
 | `assets/infopage.html` | Página sobre a natureza, com galeria de três fotos e texto |
 | `assets/infopage.css` | Estilos e animações de abertura dessa página |
-| `assets/js/ai.js` | Lógica do chat e comunicação com a API Gemini |
+| `assets/js/app.js` | Estado e interface do chat com Vue 3 |
+| `assets/js/ai.js` | Comunicação com a API Gemini, proteções e histórico |
 | `assets/js/config-exemple.js` | Modelo do arquivo de configuração da chave |
+| `assets/js/config-exemplo.js` | Segundo modelo de configuração, em formato de módulo |
+| `README.md` | Documentação do projeto |
 | `assets/js/infopage.js` | Dispara as animações quando a página carrega |
 | `assets/images/` | Fotos, logo e wireframe |
 | `.prettierrc` | Padrão de formatação do código |
@@ -185,17 +230,25 @@ Essas regras são instruções enviadas à IA, que pode não segui-las sempre.
 │   │   └── 🖼️ img3.jpg
 │   ├── 📁 js
 │   │   ├── ⚙️ ai.js
+│   │   ├── ⚙️ app.js
 │   │   ├── ⚙️ config-exemple.js
+│   │   ├── ⚙️ config-exemplo.js
 │   │   └── ⚙️ infopage.js
 │   ├── 🎨 infopage.css
 │   └── 🌐 infopage.html
 ├── 🔧 .gitignore
 ├── 🔧 .prettierrc
+├── 📄 README.md
 ├── 🌐 index.html
 └── 🎨 style.css
 ```
 
+</details>
+
 ## 🗄️ Modelo de dados
+
+<details>
+<summary>Clique para ver os detalhes</summary>
 
 O projeto não usa banco de dados. O histórico fica na memória do navegador e some ao recarregar a página.
 
@@ -210,7 +263,13 @@ O projeto não usa banco de dados. O histórico fica na memória do navegador e 
 
 <sub>Exemplo ilustrativo do formato.</sub>
 
-## 🎨 Protótipo
+</details>
+
+## 🎨 Wireframe
+
+O wireframe é o rascunho da página inicial, desenhado à mão para planejar a organização dos elementos antes do desenvolvimento. Sem se preocupar com cores ou imagens finais, ele mostra o nome do projeto no topo, os espaços para textos e conteúdos, a área do chat com o campo "Digite sua dúvida" e o rodapé.
+
+Ele serve como ponto de partida e guia visual para a equipe. Por isso, a versão atual do site pode ter diferenças em relação ao desenho.
 
 ![Wireframe da página inicial](assets/images/wireframes/homePage.jpg)
 
@@ -218,24 +277,35 @@ O projeto não usa banco de dados. O histórico fica na memória do navegador e 
 
 **Só quer ver?** Abra a [versão web](https://briandevbr.github.io/Ecotech/). O chat só responde se a publicação tiver uma configuração de chave.
 
-**Quer rodar e mexer no código?** Você precisa do [Git](https://git-scm.com/downloads), de um navegador e de uma chave do [Google AI Studio](https://aistudio.google.com/).
+**Quer rodar no computador?** Você precisa do [Git](https://git-scm.com/downloads), do [Python 3](https://www.python.org/) (ou da extensão Live Server no VS Code), de internet e de uma chave do [Google AI Studio](https://aistudio.google.com/).
 
 ```bash
 git clone https://github.com/briandevbr/Ecotech.git
 cd Ecotech
-cp assets/js/config-exemple.js assets/js/config.js
 ```
 
-Depois, coloque sua chave em `assets/js/config.js` e abra o `index.html` no navegador.
+Crie o arquivo `assets/js/config.js` com este conteúdo:
 
-> [!WARNING]
-> Nunca envie o `config.js` para o GitHub. Em um site só com front-end, a chave usada no navegador pode ser vista por quem acessa.
+```js
+window.CONFIG = {
+  GEMINI_API_KEY: "COLE_SUA_CHAVE_AQUI"
+};
+```
+
+Troque o texto pela sua chave e inicie um servidor local, necessário porque o projeto usa módulos ES:
+
+```bash
+python3 -m http.server
+```
+
+Abra `http://localhost:8000` no navegador.
 
 ## 🚧 Limitações
 
 - O chat depende de internet, de uma chave válida e dos limites de uso da API.
 - As respostas são geradas por IA e podem conter erros. Confira informações importantes em fontes oficiais.
-- O globo depende de um site externo.
+- O globo e o Vue dependem de sites externos.
+- Os arquivos `config-exemple.js` e `config-exemplo.js` são modelos com formatos que não funcionam com o código atual. Use o formato de [Como executar](#-como-executar).
 
 ---
 

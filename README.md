@@ -59,7 +59,8 @@ Estudantes, professores, famílias e todos os interessados em sustentabilidade.
 -   [x] Chat com IA focado em temas ambientais
 -   [x] Mensagens separadas entre usuário e EcoTech
 -   [x] Mensagens de erro em português
--   [x] Globo interativo
+-   [x] Globo 3D interativo: clicar em um lugar envia uma pergunta ao chat
+-   [x] Sugestões de perguntas para testar o chat com um clique
 -   [x] Página sobre a natureza com animação de abertura
 -   [x] Layout adaptado para celular e computador
 -   [ ] Botão "Menu" da página sobre a natureza
@@ -175,8 +176,8 @@ Essas regras são instruções enviadas à IA, que pode não segui-las sempre.
 -   [Vue 3](https://vuejs.org/) via CDN: interface reativa do chat
 -   JavaScript (módulos ES): chat, [Fetch API](https://developer.mozilla.org/pt-BR/docs/Web/API/Fetch_API) e animações
 -   [API Gemini](https://ai.google.dev/): respostas do assistente
--   [three-globe](https://github.com/vasturiano/three-globe): globo exibido por `iframe`
--   [Google Fonts](https://fonts.google.com/): Bodoni Moda e Montserrat na página sobre a natureza
+-   [globe.gl](https://github.com/vasturiano/globe.gl): globo 3D da página inicial
+-   [Google Fonts](https://fonts.google.com/): Bodoni Moda e Montserrat nas duas páginas
 -   [GitHub Pages](https://pages.github.com/): hospedagem
 -   Git e GitHub: versionamento
 -   [Prettier](https://prettier.io/): formatação do código
@@ -194,6 +195,7 @@ O chat usa o **[Vue 3](https://vuejs.org/)**, adicionado por CDN, sem etapa de b
 | `assets/infopage.html`        | Página sobre a natureza, com galeria de três fotos e texto                                           |
 | `assets/infopage.css`         | Estilos e animações de abertura dessa página                                                         |
 | `assets/js/app.js`            | Estado e interface do chat com Vue 3                                                                 |
+| `assets/js/globo.js`          | Globo 3D com lugares clicáveis que enviam perguntas ao chat                                          |
 | `assets/js/ai.js`             | Comunicação com a API Gemini, proteções e histórico                                                  |
 | `assets/js/config-exemplo.js` | Modelo do arquivo de configuração da chave                                                           |
 | `assets/data/noticias.js`     | Notícias ambientais de cada continente                                                               |
@@ -221,6 +223,7 @@ O chat usa o **[Vue 3](https://vuejs.org/)**, adicionado por CDN, sem etapa de b
 │   │   ├── ⚙️ ai.js
 │   │   ├── ⚙️ app.js
 │   │   ├── ⚙️ config-exemplo.js
+│   │   ├── ⚙️ globo.js
 │   │   └── ⚙️ infopage.js
 │   ├── 🎨 infopage.css
 │   └── 🌐 infopage.html

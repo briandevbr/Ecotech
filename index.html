@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-br">
     <head>
         <meta charset="UTF-8" />
@@ -48,11 +48,7 @@
             </section>
 
             <section id="chat-messages" ref="chatMessagesRef" class="respostas" aria-live="polite">
-                <div
-                    v-for="msg in messages"
-                    :key="msg.id"
-                    :class="['message-group', msg.sender]"
-                >
+                <div v-for="msg in messages" :key="msg.id" :class="['message-group', msg.sender]">
                     <span class="message-label">{{ msg.label }}</span>
                     <div :class="['message', msg.sender]">{{ msg.text }}</div>
                 </div>
@@ -93,9 +89,14 @@
 
             <div class="info-action">
                 <a href="./assets/infopage.html" class="infobtn"
-                    >Conheça mais sobre o Meio Ambiente.</a>
+                    >Conheça mais sobre o Meio Ambiente.</a
+                >
             </div>
         </main>
+
+        <footer>
+            <a href="https://github.com/briandevbr/Ecotech">Repositório</a>
+        </footer>
 
         <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
         <script src="./assets/js/config.js"></script>

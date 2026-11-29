@@ -326,6 +326,46 @@ header h1 {
     cursor: not-allowed;
 }
 
+/* ---------- Sugestões de perguntas ---------- */
+/* Deixa o formulário quebrar linha: campo + botão em cima, sugestões embaixo */
+.perguntas {
+    flex-wrap: wrap;
+}
+
+.sugestoes {
+    flex-basis: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.sugestoes__titulo {
+    flex-basis: 100%;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+/* ".perguntas .sugestao" vence a regra ".perguntas button" do botão Enviar */
+.perguntas .sugestao {
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    text-transform: none;
+}
+
+.perguntas .sugestao:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--text);
+}
+
 /* ---------- Conversa ---------- */
 .respostas {
     margin-top: 20px;

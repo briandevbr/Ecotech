@@ -93,6 +93,20 @@
                 <button type="submit" :disabled="isSending || !userInput.trim()">
                     {{ isSending ? "Pensando..." : "Enviar" }}
                 </button>
+
+                <div class="sugestoes" role="group" aria-label="Perguntas de exemplo">
+                    <span class="sugestoes__titulo">Experimente perguntar</span>
+                    <button
+                        v-for="sugestao in sugestoes"
+                        :key="sugestao"
+                        type="button"
+                        class="sugestao"
+                        :disabled="isSending"
+                        @click="usarSugestao(sugestao)"
+                    >
+                        {{ sugestao }}
+                    </button>
+                </div>
             </form>
 
             <aside class="globe-container" aria-label="Globo interativo">

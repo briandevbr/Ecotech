@@ -17,6 +17,20 @@ createApp({
       }
     }
 
+    // Perguntas prontas para testar o chat com um clique
+    const sugestoes = [
+      "Como descartar pilhas usadas?",
+      "Como economizar água em casa?",
+      "O que é o aquecimento global?",
+      "Me passa uma receita de bolo"
+    ];
+
+    function usarSugestao(texto) {
+      if (isSending.value) return; // espera a resposta anterior terminar
+      userInput.value = texto;
+      handleSubmit();
+    }
+
     async function handleSubmit() {
       const text = userInput.value.trim();
       if (!text || isSending.value) return;
@@ -76,7 +90,9 @@ createApp({
       messages,
       chatMessagesRef,
       userInputRef,
-      handleSubmit
+      handleSubmit,
+      sugestoes,
+      usarSugestao
     };
   }
 }).mount("#app");

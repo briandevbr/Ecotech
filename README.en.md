@@ -25,42 +25,42 @@
 
 ## 📑 Table of Contents
 
-- [🗂️ Project Structure](#️-project-structure)
-- [🗂️ Project Structure - tree](#️-project-structure---tree)
-- [🎓 Two courses, one project](#-two-courses-one-project)
-- [🌍 Pages and globe](#-pages-and-globe)
-- [💬 How the chat answers](#-how-the-chat-answers)
-- [🗞️ News by continent](#️-news-by-continent)
-- [👥 EcoTech team](#-ecotech-team)
-- [⚙️ Technologies used](#️-technologies-used)
-- [🚀 How to run](#-how-to-run)
-- [🤝 Contributing](#-contributing)
-- [📄 License](#-license)
+-   [🗂️ Project Structure](#️-project-structure)
+-   [🗂️ Project Structure - tree](#️-project-structure---tree)
+-   [🎓 Two courses, one project](#-two-courses-one-project)
+-   [🌍 Pages and globe](#-pages-and-globe)
+-   [💬 How the chat answers](#-how-the-chat-answers)
+-   [🗞️ News by continent](#️-news-by-continent)
+-   [👥 EcoTech team](#-ecotech-team)
+-   [⚙️ Technologies used](#️-technologies-used)
+-   [🚀 How to run](#-how-to-run)
+-   [🤝 Contributing](#-contributing)
+-   [📄 License](#-license)
 
 ---
 
 ## 🗂️ Project Structure
 
-| Path | Description |
-|---|---|
-| `index.html` | Home page: project presentation, tips in "Como otimizar sua pergunta" (How to optimize your question), the chat with 4 sample questions, the 3D globe and links to the Nature and About pages |
-| `style.css` | Home page styles in Carlos's design: Bodoni Moda headings, green `#4ade80` as the accent, chat messages, suggestions, globe and two columns from 768 px up, with the globe pinned on the right |
-| `assets/infopage.html` | Nature page: 3-photo gallery (giraffe, forest and tundra) with an opening animation, a shortcuts menu and the continent explorer |
-| `assets/infopage.css` | Styles and animations of the Nature page |
-| `assets/sobre.html` | About page: what EcoTech is and why the project exists, with a side menu on mobile |
-| `assets/sobre.css` | About page styles, which used to live inside the HTML: black and white forest photo at the top and Playfair Display headings |
-| `assets/js/app.js` | Vue 3: keeps the messages, locks sending while the AI thinks, offers the 4 sample questions and mounts the globe once the page has loaded |
-| `assets/js/ai.js` | Talks to the Gemini API: assistant instructions, 3 models in sequence, 25 s wait per model, history of the last 8 messages, Markdown cleanup and errors in Portuguese (see [How the chat answers](#-how-the-chat-answers)) |
-| `assets/js/globo.js` | 3D globe built with [globe.gl](https://github.com/vasturiano/globe.gl): spins on its own, stops under the mouse and has 6 clickable places that send a question to the chat |
-| `assets/js/infopage.js` | Continent explorer (switch with buttons, keyboard arrows or a swipe on mobile, highlighting the continent on the map), shortcuts menu and animations of the Nature page |
-| `assets/js/config-exemplo.js` | Template for `config.js`, the file holding the Gemini key. The real `config.js` only lives on each person's computer |
-| `assets/data/noticias.js` | 21 environmental news items, 3 per continent (see [News by continent](#️-news-by-continent)) |
-| `assets/images/` | Logo, the 3 photos of the Nature page, the home page wireframe and the `world-map.svg` used by the explorer |
-| `assets/readme/` | Animated header banner in SVG, in Portuguese (`banner-planeta.svg`) and in English (`banner-planeta.en.svg`): starry sky, the curve of the planet with a green atmosphere, waves pulsing on places and the three project phrases, animated with CSS only, no library |
-| `.gitignore` | Ignores `config.js`, so the Gemini key never reaches GitHub |
-| `.prettierrc` | [Prettier](https://prettier.io/) settings: 4 spaces, single quotes and lines up to 100 characters |
-| `README.en.md` | This documentation in English |
-| `README.md` | This documentation in Portuguese |
+| Path                          | Description                                                                                                                                                                                                                                                          |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `index.html`                  | Home page: project presentation, tips in "Como otimizar sua pergunta" (How to optimize your question), the chat with 4 sample questions, the 3D globe and links to the Nature and About pages                                                                        |
+| `style.css`                   | Home page styles in Carlos's design: Bodoni Moda headings, green `#4ade80` as the accent, chat messages, suggestions, globe and two columns from 768 px up, with the globe pinned on the right                                                                       |
+| `assets/infopage.html`        | Nature page: 3-photo gallery (giraffe, forest and tundra) with an opening animation, a shortcuts menu and the continent explorer                                                                                                                                     |
+| `assets/infopage.css`         | Styles and animations of the Nature page                                                                                                                                                                                                                             |
+| `assets/sobre.html`           | About page: what EcoTech is and why the project exists, with a side menu on mobile                                                                                                                                                                                   |
+| `assets/sobre.css`            | About page styles, which used to live inside the HTML: black and white forest photo at the top and Playfair Display headings                                                                                                                                         |
+| `assets/js/app.js`            | Vue 3: keeps the messages, locks sending while the AI thinks, offers the 4 sample questions and mounts the globe once the page has loaded                                                                                                                            |
+| `assets/js/ai.js`             | Talks to the Gemini API: assistant instructions, 3 models in sequence, 25 s wait per model, history of the last 8 messages, Markdown cleanup and errors in Portuguese (see [How the chat answers](#-how-the-chat-answers))                                           |
+| `assets/js/globo.js`          | 3D globe built with [globe.gl](https://github.com/vasturiano/globe.gl): spins on its own, stops under the mouse and has 6 clickable places that send a question to the chat                                                                                          |
+| `assets/js/infopage.js`       | Continent explorer (switch with buttons, keyboard arrows or a swipe on mobile, highlighting the continent on the map), shortcuts menu and animations of the Nature page                                                                                              |
+| `assets/js/config-exemplo.js` | Template for `config.js`, the file holding the Gemini key. The real `config.js` only lives on each person's computer                                                                                                                                                 |
+| `assets/data/noticias.js`     | 21 environmental news items, 3 per continent (see [News by continent](#️-news-by-continent))                                                                                                                                                                         |
+| `assets/images/`              | Logo, the 3 photos of the Nature page, the home page wireframe and the `world-map.svg` used by the explorer                                                                                                                                                          |
+| `assets/readme/`              | Animated header banner in SVG, in Portuguese (`banner-planeta.svg`) and in English (`banner-planeta.en.svg`): starry sky, the curve of the planet with a green atmosphere, waves pulsing on places and the three project phrases, animated with CSS only, no library |
+| `.gitignore`                  | Ignores `config.js`, so the Gemini key never reaches GitHub                                                                                                                                                                                                          |
+| `.prettierrc`                 | [Prettier](https://prettier.io/) settings: 4 spaces, single quotes and lines up to 100 characters                                                                                                                                                                    |
+| `README.en.md`                | This documentation in English                                                                                                                                                                                                                                        |
+| `README.md`                   | This documentation in Portuguese                                                                                                                                                                                                                                     |
 
 ---
 
@@ -107,10 +107,10 @@
 
 EcoTech meets the requirements of two 2nd-semester courses of Systems Analysis and Development (ADS) at UNINASSAU Olinda with a single delivery. Each requirement has a clear place in the code:
 
-| Course | Teacher | What it asks for | Where it lives in EcoTech |
-|---|---|---|---|
-| Desenvolvimento de Aplicações para Internet, Internet Application Development ([repository](https://github.com/profclovesrocha/dev_ap_int)) | Cloves | A web application that consumes at least one external API | `assets/js/ai.js` sends each question to the [Gemini API](https://ai.google.dev/gemini-api/docs) with `fetch` and shows the answer in the chat |
-| Front End Frameworks | Alamy | A website with a ChatBot, built with any framework | The home page chat is built with [Vue 3](https://vuejs.org/) in `assets/js/app.js`: reactive messages, a button locked while the AI thinks and sample questions |
+| Course                                                                                                                                      | Teacher | What it asks for                                          | Where it lives in EcoTech                                                                                                                                       |
+| ------------------------------------------------------------------------------------------------------------------------------------------- | ------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Desenvolvimento de Aplicações para Internet, Internet Application Development ([repository](https://github.com/profclovesrocha/dev_ap_int)) | Cloves  | A web application that consumes at least one external API | `assets/js/ai.js` sends each question to the [Gemini API](https://ai.google.dev/gemini-api/docs) with `fetch` and shows the answer in the chat                  |
+| Front End Frameworks                                                                                                                        | Alamy   | A website with a ChatBot, built with any framework        | The home page chat is built with [Vue 3](https://vuejs.org/) in `assets/js/app.js`: reactive messages, a button locked while the AI thinks and sample questions |
 
 <sub>The globe and the fonts also come from the internet (through a CDN), but the API the code consumes and handles is Gemini.</sub>
 
@@ -118,22 +118,22 @@ EcoTech meets the requirements of two 2nd-semester courses of Systems Analysis a
 
 ## 🌍 Pages and globe
 
-| Page | File | What it shows |
-|---|---|---|
-| Home | `index.html` | Presentation, goals, how it works, tips to optimize the question, the chat, the 3D globe and two links: "Conheça mais sobre o Meio Ambiente" (Learn more about the environment) and "Conheça mais sobre nosso projeto" (Learn more about our project) |
-| Nature | `assets/infopage.html` | 3-photo gallery with an opening animation and the news explorer for the 7 continents |
-| About | `assets/sobre.html` | What EcoTech is and why the project exists, with buttons back to the home page and to the chat |
+| Page   | File                   | What it shows                                                                                                                                                                                                                                         |
+| ------ | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Home   | `index.html`           | Presentation, goals, how it works, tips to optimize the question, the chat, the 3D globe and two links: "Conheça mais sobre o Meio Ambiente" (Learn more about the environment) and "Conheça mais sobre nosso projeto" (Learn more about our project) |
+| Nature | `assets/infopage.html` | 3-photo gallery with an opening animation and the news explorer for the 7 continents                                                                                                                                                                  |
+| About  | `assets/sobre.html`    | What EcoTech is and why the project exists, with buttons back to the home page and to the chat                                                                                                                                                        |
 
 **The home page globe** spins on its own, stops when the mouse is over it and shows 6 places with pulsing green waves. Clicking a place sends its question to the chat and scrolls the page to the conversation:
 
-| Place | Question sent to the chat |
-|---|---|
-| Amazônia | Why is the Amazon rainforest so important for the planet's climate? |
-| Pantanal | What are the biggest threats to the Pantanal? |
-| Groenlândia (Greenland) | Why does the melting of Greenland's ice worry scientists? |
-| Saara (Sahara) | What is desertification and how can it be prevented? |
-| Barreira de Corais (Great Barrier Reef) | What causes coral bleaching? |
-| Lixo no Pacífico (Pacific garbage patch) | What is the Great Pacific Garbage Patch? |
+| Place                                    | Question sent to the chat                                           |
+| ---------------------------------------- | ------------------------------------------------------------------- |
+| Amazônia                                 | Why is the Amazon rainforest so important for the planet's climate? |
+| Pantanal                                 | What are the biggest threats to the Pantanal?                       |
+| Groenlândia (Greenland)                  | Why does the melting of Greenland's ice worry scientists?           |
+| Saara (Sahara)                           | What is desertification and how can it be prevented?                |
+| Barreira de Corais (Great Barrier Reef)  | What causes coral bleaching?                                        |
+| Lixo no Pacífico (Pacific garbage patch) | What is the Great Pacific Garbage Patch?                            |
 
 <sub>List taken from `assets/js/globo.js`. The questions are sent in Portuguese and translated here. On mobile the globe keeps spinning but does not follow the finger, so the page scrolls normally.</sub>
 
@@ -170,17 +170,17 @@ flowchart LR
 
 A question can arrive in three ways: typed, from a suggestion or from a click on the globe. `app.js` puts the message on screen, shows "Pensando..." (Thinking...) and locks the button. `ai.js` combines the assistant instructions (environment only, plain Portuguese, no made-up numbers) with the last 8 messages and asks the first model on the list. If a model fails or takes too long, it moves on to the next one.
 
-| Safeguard | How it works |
-|---|---|
-| Fast model first | `gemini-3.5-flash-lite`, then `gemini-3.8-flash` and `gemini-flash-latest` |
-| Wait limit | 25 s per model; after that, it gives up and tries the next one |
-| Retry | On a 429 or 503 error, waits 1.5 s and tries the same model once more |
-| Short context | Sends only the 8 most recent messages |
-| Short answer | Up to 600 tokens, temperature 0.7 and an instruction to answer in at most two paragraphs |
-| Plain text | Asks for no Markdown and still strips any `**`, `#` and `*` lists that slip through |
-| Anti-spam | 2 s between one question and the next |
-| Safety filter | If Gemini blocks the answer, the chat asks the user to rephrase the question |
-| Errors in Portuguese | Translates the 400, 403, 429 and 503 codes |
+| Safeguard            | How it works                                                                             |
+| -------------------- | ---------------------------------------------------------------------------------------- |
+| Fast model first     | `gemini-3.5-flash-lite`, then `gemini-3.8-flash` and `gemini-flash-latest`               |
+| Wait limit           | 25 s per model; after that, it gives up and tries the next one                           |
+| Retry                | On a 429 or 503 error, waits 1.5 s and tries the same model once more                    |
+| Short context        | Sends only the 8 most recent messages                                                    |
+| Short answer         | Up to 600 tokens, temperature 0.7 and an instruction to answer in at most two paragraphs |
+| Plain text           | Asks for no Markdown and still strips any `**`, `#` and `*` lists that slip through      |
+| Anti-spam            | 2 s between one question and the next                                                    |
+| Safety filter        | If Gemini blocks the answer, the chat asks the user to rephrase the question             |
+| Errors in Portuguese | Translates the 400, 403, 429 and 503 codes                                               |
 
 Real output (Node.js 22, running the repository's `ai.js` with simulated API responses, without calling the AI; the messages are in Portuguese, like the site):
 
@@ -213,15 +213,15 @@ On the Nature page, the explorer goes through the 7 continents: South America, N
 
 The news items do not come from an API: they were hand-picked and live in `assets/data/noticias.js`, in the `window.ecotechNewsData` object, with one list per continent.
 
-| Field | Type in the file | Example | Note |
-|---|---|---|---|
-| *(key)* | text | `"south-america"` | Continent identifier, the same `slug` used in `infopage.js` |
-| `title` | text | `"Mexilhão-dourado avança na Amazônia e ameaça o sustento de pescadores"` | Becomes the clickable card title |
-| `url` | text | `"https://brasil.mongabay.com/2026/11/..."` | Only `http` and `https` links are accepted; anything else hides the card |
-| `publishedAt` | text | `"20261104T120000Z"` | Date in the `YYYYMMDDTHHMMSSZ` format; the card only uses the first 8 digits |
+| Field         | Type in the file | Example                                                                   | Note                                                                         |
+| ------------- | ---------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| _(key)_       | text             | `"south-america"`                                                         | Continent identifier, the same `slug` used in `infopage.js`                  |
+| `title`       | text             | `"Mexilhão-dourado avança na Amazônia e ameaça o sustento de pescadores"` | Becomes the clickable card title                                             |
+| `url`         | text             | `"https://brasil.mongabay.com/2026/11/..."`                               | Only `http` and `https` links are accepted; anything else hides the card     |
+| `publishedAt` | text             | `"20261104T120000Z"`                                                      | Date in the `YYYYMMDDTHHMMSSZ` format; the card only uses the first 8 digits |
 
-- **Coverage:** 21 news items, 3 per continent, published from February to November 2026, from 4 sites: `pt.euronews.com` (13), `brasil.mongabay.com` (6), `news.mongabay.com` (1) and `www.antarctica.gov.au` (1).
-- **Quirk:** the news item about plastic in Angola has no `publishedAt`, so its card shows no date. The code also accepts `socialimage` (card photo) and `domain` (site name), but no news item uses these fields today.
+-   **Coverage:** 21 news items, 3 per continent, published from February to November 2026, from 4 sites: `pt.euronews.com` (13), `brasil.mongabay.com` (6), `news.mongabay.com` (1) and `www.antarctica.gov.au` (1).
+-   **Quirk:** the news item about plastic in Angola has no `publishedAt`, so its card shows no date. The code also accepts `socialimage` (card photo) and `domain` (site name), but no news item uses these fields today.
 
 The map is `assets/images/world-map.svg`, with [Natural Earth](https://www.naturalearthdata.com/) data through [Menelabs VectorAtlas](https://github.com/melenaos/Menelabs.VectorAtlas). `infopage.js` loads the file so it can color each continent; if it cannot, it shows the same image without highlights.
 
@@ -231,14 +231,14 @@ The map is `assets/images/world-map.svg`, with [Natural Earth](https://www.natur
 
 A 2nd-semester ADS academic project at UNINASSAU Olinda, built by 9 people. Each person worked on their own branch and the project lead merged everything into `main` (see [Contributing](#-contributing)).
 
-| 👥 People | 🌐 Pages | 📍 Places on the globe | 📰 News items | 🤖 Gemini models |
-|:---:|:---:|:---:|:---:|:---:|
-| **9** | **3** | **6** | **21** (7 continents) | **3** |
+| 👥 People | 🌐 Pages | 📍 Places on the globe |     📰 News items     | 🤖 Gemini models |
+| :-------: | :------: | :--------------------: | :-------------------: | :--------------: |
+|   **9**   |  **3**   |         **6**          | **21** (7 continents) |      **3**       |
 
 **Leadership**
 
-| Role | Who |
-|---|---|
+| Role            | Who                                          |
+| --------------- | -------------------------------------------- |
 | 👑 Project lead | [David Brian](https://github.com/briandevbr) |
 
 <table>
@@ -263,18 +263,18 @@ A 2nd-semester ADS academic project at UNINASSAU Olinda, built by 9 people. Each
 
 ## ⚙️ Technologies used
 
-- [HTML5](https://developer.mozilla.org/en-US/docs/Web/HTML): structure of the 3 pages (Home, Nature and About)
-- [CSS3](https://developer.mozilla.org/en-US/docs/Web/CSS): theme variables, Grid, Flexbox, media queries and `@keyframes` animations
-- JavaScript with [ES modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules): `app.js`, `ai.js` and `globo.js` talk through `import`/`export`; the [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) calls Gemini and [AbortController](https://developer.mozilla.org/en-US/docs/Web/API/AbortController) cuts the wait at 25 s
-- [Vue 3](https://vuejs.org/) via CDN ([unpkg](https://unpkg.com/)): reactive chat, no build step
-- [Gemini API](https://ai.google.dev/gemini-api/docs): the assistant's answers; the key is created in [Google AI Studio](https://aistudio.google.com/)
-- [globe.gl](https://github.com/vasturiano/globe.gl) 2.46.2 via CDN: the home page 3D globe, with planet textures from [three-globe](https://github.com/vasturiano/three-globe) 2.45.6
-- [Google Fonts](https://fonts.google.com/): Bodoni Moda and Montserrat on the Home and Nature pages; DM Sans and Playfair Display on the About page
-- [Natural Earth](https://www.naturalearthdata.com/) via [Menelabs VectorAtlas](https://github.com/melenaos/Menelabs.VectorAtlas): world map of the continent explorer
-- [Unsplash](https://unsplash.com/): forest photo at the top of the About page, loaded straight from the site
-- [GitHub Pages](https://pages.github.com/): hosting of the [live version](https://briandevbr.github.io/Ecotech/)
-- [Prettier](https://prettier.io/): code formatting standard
-- Git + GitHub: version control, one branch per person and integration into `main` by the project lead
+-   [HTML5](https://developer.mozilla.org/en-US/docs/Web/HTML): structure of the 3 pages (Home, Nature and About)
+-   [CSS3](https://developer.mozilla.org/en-US/docs/Web/CSS): theme variables, Grid, Flexbox, media queries and `@keyframes` animations
+-   JavaScript with [ES modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules): `app.js`, `ai.js` and `globo.js` talk through `import`/`export`; the [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) calls Gemini and [AbortController](https://developer.mozilla.org/en-US/docs/Web/API/AbortController) cuts the wait at 25 s
+-   [Vue 3](https://vuejs.org/) via CDN ([unpkg](https://unpkg.com/)): reactive chat, no build step
+-   [Gemini API](https://ai.google.dev/gemini-api/docs): the assistant's answers; the key is created in [Google AI Studio](https://aistudio.google.com/)
+-   [globe.gl](https://github.com/vasturiano/globe.gl) 2.46.2 via CDN: the home page 3D globe, with planet textures from [three-globe](https://github.com/vasturiano/three-globe) 2.45.6
+-   [Google Fonts](https://fonts.google.com/): Bodoni Moda and Montserrat on the Home and Nature pages; DM Sans and Playfair Display on the About page
+-   [Natural Earth](https://www.naturalearthdata.com/) via [Menelabs VectorAtlas](https://github.com/melenaos/Menelabs.VectorAtlas): world map of the continent explorer
+-   [Unsplash](https://unsplash.com/): forest photo at the top of the About page, loaded straight from the site
+-   [GitHub Pages](https://pages.github.com/): hosting of the [live version](https://briandevbr.github.io/Ecotech/)
+-   [Prettier](https://prettier.io/): code formatting standard
+-   Git + GitHub: version control, one branch per person and integration into `main` by the project lead
 
 ---
 
@@ -297,8 +297,8 @@ In VS Code, right-click `index.html` and choose **Open with Live Server**. The b
 
 Two gotchas:
 
-- **Double-clicking `index.html` does not work.** Outside a server, the browser blocks `app.js` (an ES module) and the chat shows up as raw text: `{{ isSending ? "Pensando..." : "Enviar" }}`.
-- **It needs internet.** Vue, globe.gl, the planet textures and the fonts come from a CDN.
+-   **Double-clicking `index.html` does not work.** Outside a server, the browser blocks `app.js` (an ES module) and the chat shows up as raw text: `{{ isSending ? "Pensando..." : "Enviar" }}`.
+-   **It needs internet.** Vue, globe.gl, the planet textures and the fonts come from a CDN.
 
 ---
 
@@ -323,12 +323,6 @@ style(chat): ajusta layout, divisao e cores das mensagens
 content: adiciona notícias por continente
 feat(vue): adiciona vue 3 via CDN
 ```
-
----
-
-## 📄 License
-
-License not specified: the repository does not have a `LICENSE` file yet. The world map uses [Natural Earth](https://www.naturalearthdata.com/) data through [Menelabs VectorAtlas](https://github.com/melenaos/Menelabs.VectorAtlas), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the photo at the top of the About page comes from [Unsplash](https://unsplash.com/); the Google Fonts and the globe textures follow their own authors' licenses.
 
 ---
 

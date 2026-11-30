@@ -25,42 +25,42 @@ O **EcoTech** é uma plataforma de educação ambiental: um chatbot com a IA do 
 
 ## 📑 Sumário
 
-- [🗂️ Estrutura do Projeto](#️-estrutura-do-projeto)
-- [🗂️ Estrutura do Projeto - tree](#️-estrutura-do-projeto---tree)
-- [🎓 Duas disciplinas, um projeto](#-duas-disciplinas-um-projeto)
-- [🌍 Páginas e globo](#-páginas-e-globo)
-- [💬 Como o chat responde](#-como-o-chat-responde)
-- [🗞️ Notícias por continente](#️-notícias-por-continente)
-- [👥 Time EcoTech](#-time-ecotech)
-- [⚙️ Tecnologias usadas](#️-tecnologias-usadas)
-- [🚀 Como rodar](#-como-rodar)
-- [🤝 Contribuindo](#-contribuindo)
-- [📄 Licença](#-licença)
+-   [🗂️ Estrutura do Projeto](#️-estrutura-do-projeto)
+-   [🗂️ Estrutura do Projeto - tree](#️-estrutura-do-projeto---tree)
+-   [🎓 Duas disciplinas, um projeto](#-duas-disciplinas-um-projeto)
+-   [🌍 Páginas e globo](#-páginas-e-globo)
+-   [💬 Como o chat responde](#-como-o-chat-responde)
+-   [🗞️ Notícias por continente](#️-notícias-por-continente)
+-   [👥 Time EcoTech](#-time-ecotech)
+-   [⚙️ Tecnologias usadas](#️-tecnologias-usadas)
+-   [🚀 Como rodar](#-como-rodar)
+-   [🤝 Contribuindo](#-contribuindo)
+-   [📄 Licença](#-licença)
 
 ---
 
 ## 🗂️ Estrutura do Projeto
 
-| Caminho | Descrição |
-|---|---|
-| `index.html` | Página inicial: apresentação do projeto, dicas em "Como otimizar sua pergunta", o chat com 4 perguntas de exemplo, o globo 3D e os links para as páginas Natureza e Sobre |
-| `style.css` | Estilos da página inicial no visual do Carlos: títulos em Bodoni Moda, verde `#4ade80` como destaque, mensagens do chat, sugestões, globo e duas colunas a partir de 768 px, com o globo fixo à direita |
-| `assets/infopage.html` | Página Natureza: galeria de 3 fotos (girafa, floresta e tundra) com animação de abertura, menu de atalhos e o explorador de continentes |
-| `assets/infopage.css` | Estilos e animações da página Natureza |
-| `assets/sobre.html` | Página Sobre: o que é o EcoTech e as motivações do projeto, com menu lateral no celular |
-| `assets/sobre.css` | Estilos da página Sobre, que antes ficavam dentro do HTML: foto de floresta em preto e branco no topo e títulos em Playfair Display |
-| `assets/js/app.js` | Vue 3: guarda as mensagens, bloqueia o envio enquanto a IA pensa, oferece as 4 perguntas de exemplo e monta o globo quando a página termina de carregar |
-| `assets/js/ai.js` | Conversa com a API Gemini: instrução do assistente, 3 modelos em sequência, 25 s de espera por modelo, histórico das 8 últimas mensagens, limpeza de Markdown e erros em português (ver [Como o chat responde](#-como-o-chat-responde)) |
-| `assets/js/globo.js` | Globo 3D com [globe.gl](https://github.com/vasturiano/globe.gl): gira sozinho, para com o mouse em cima e tem 6 lugares clicáveis que mandam uma pergunta para o chat |
-| `assets/js/infopage.js` | Explorador de continentes (troca por botão, setas do teclado ou deslize no celular e acende o continente no mapa), menu de atalhos e animações da página Natureza |
-| `assets/js/config-exemplo.js` | Modelo do `config.js`, o arquivo com a chave do Gemini. O `config.js` de verdade fica só no computador de cada pessoa |
-| `assets/data/noticias.js` | 21 notícias ambientais, 3 por continente (ver [Notícias por continente](#️-notícias-por-continente)) |
-| `assets/images/` | Logo, as 3 fotos da página Natureza, o wireframe da página inicial e o `world-map.svg` usado no explorador |
-| `assets/readme/` | Banner animado do cabeçalho em SVG, em português (`banner-planeta.svg`) e em inglês (`banner-planeta.en.svg`): céu estrelado, a curva do planeta com atmosfera verde, ondas pulsando nos lugares e as três frases do projeto, animados só com CSS, sem biblioteca |
-| `.gitignore` | Ignora o `config.js`, para a chave do Gemini nunca ir para o GitHub |
-| `.prettierrc` | Padrão do [Prettier](https://prettier.io/): 4 espaços, aspas simples e linhas de até 100 caracteres |
-| `README.en.md` | Esta documentação em inglês |
-| `README.md` | Esta documentação em português |
+| Caminho                       | Descrição                                                                                                                                                                                                                                                         |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `index.html`                  | Página inicial: apresentação do projeto, dicas em "Como otimizar sua pergunta", o chat com 4 perguntas de exemplo, o globo 3D e os links para as páginas Natureza e Sobre                                                                                         |
+| `style.css`                   | Estilos da página inicial no visual do Carlos: títulos em Bodoni Moda, verde `#4ade80` como destaque, mensagens do chat, sugestões, globo e duas colunas a partir de 768 px, com o globo fixo à direita                                                           |
+| `assets/infopage.html`        | Página Natureza: galeria de 3 fotos (girafa, floresta e tundra) com animação de abertura, menu de atalhos e o explorador de continentes                                                                                                                           |
+| `assets/infopage.css`         | Estilos e animações da página Natureza                                                                                                                                                                                                                            |
+| `assets/sobre.html`           | Página Sobre: o que é o EcoTech e as motivações do projeto, com menu lateral no celular                                                                                                                                                                           |
+| `assets/sobre.css`            | Estilos da página Sobre, que antes ficavam dentro do HTML: foto de floresta em preto e branco no topo e títulos em Playfair Display                                                                                                                               |
+| `assets/js/app.js`            | Vue 3: guarda as mensagens, bloqueia o envio enquanto a IA pensa, oferece as 4 perguntas de exemplo e monta o globo quando a página termina de carregar                                                                                                           |
+| `assets/js/ai.js`             | Conversa com a API Gemini: instrução do assistente, 3 modelos em sequência, 25 s de espera por modelo, histórico das 8 últimas mensagens, limpeza de Markdown e erros em português (ver [Como o chat responde](#-como-o-chat-responde))                           |
+| `assets/js/globo.js`          | Globo 3D com [globe.gl](https://github.com/vasturiano/globe.gl): gira sozinho, para com o mouse em cima e tem 6 lugares clicáveis que mandam uma pergunta para o chat                                                                                             |
+| `assets/js/infopage.js`       | Explorador de continentes (troca por botão, setas do teclado ou deslize no celular e acende o continente no mapa), menu de atalhos e animações da página Natureza                                                                                                 |
+| `assets/js/config-exemplo.js` | Modelo do `config.js`, o arquivo com a chave do Gemini. O `config.js` de verdade fica só no computador de cada pessoa                                                                                                                                             |
+| `assets/data/noticias.js`     | 21 notícias ambientais, 3 por continente (ver [Notícias por continente](#️-notícias-por-continente))                                                                                                                                                              |
+| `assets/images/`              | Logo, as 3 fotos da página Natureza, o wireframe da página inicial e o `world-map.svg` usado no explorador                                                                                                                                                        |
+| `assets/readme/`              | Banner animado do cabeçalho em SVG, em português (`banner-planeta.svg`) e em inglês (`banner-planeta.en.svg`): céu estrelado, a curva do planeta com atmosfera verde, ondas pulsando nos lugares e as três frases do projeto, animados só com CSS, sem biblioteca |
+| `.gitignore`                  | Ignora o `config.js`, para a chave do Gemini nunca ir para o GitHub                                                                                                                                                                                               |
+| `.prettierrc`                 | Padrão do [Prettier](https://prettier.io/): 4 espaços, aspas simples e linhas de até 100 caracteres                                                                                                                                                               |
+| `README.en.md`                | Esta documentação em inglês                                                                                                                                                                                                                                       |
+| `README.md`                   | Esta documentação em português                                                                                                                                                                                                                                    |
 
 ---
 
@@ -107,10 +107,10 @@ O **EcoTech** é uma plataforma de educação ambiental: um chatbot com a IA do 
 
 O EcoTech atende duas disciplinas do 2º período de Análise e Desenvolvimento de Sistemas (ADS) da UNINASSAU Olinda com uma entrega só. Cada pedido dos professores tem um lugar certo no código:
 
-| Disciplina | Professor | O que pede | Onde está no EcoTech |
-|---|---|---|---|
-| Desenvolvimento de Aplicações para Internet ([repositório](https://github.com/profclovesrocha/dev_ap_int)) | Cloves | Uma aplicação web que consuma pelo menos uma API externa | `assets/js/ai.js` envia cada pergunta para a [API Gemini](https://ai.google.dev/gemini-api/docs) com `fetch` e mostra a resposta no chat |
-| Front End Frameworks | Alamy | Um site com ChatBot, feito com qualquer framework | O chat da página inicial é feito com [Vue 3](https://vuejs.org/) em `assets/js/app.js`: mensagens reativas, botão travado enquanto a IA pensa e perguntas de exemplo |
+| Disciplina                                                                                                 | Professor | O que pede                                               | Onde está no EcoTech                                                                                                                                                 |
+| ---------------------------------------------------------------------------------------------------------- | --------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Desenvolvimento de Aplicações para Internet ([repositório](https://github.com/profclovesrocha/dev_ap_int)) | Cloves    | Uma aplicação web que consuma pelo menos uma API externa | `assets/js/ai.js` envia cada pergunta para a [API Gemini](https://ai.google.dev/gemini-api/docs) com `fetch` e mostra a resposta no chat                             |
+| Front End Frameworks                                                                                       | Alamy     | Um site com ChatBot, feito com qualquer framework        | O chat da página inicial é feito com [Vue 3](https://vuejs.org/) em `assets/js/app.js`: mensagens reativas, botão travado enquanto a IA pensa e perguntas de exemplo |
 
 <sub>O globo e as fontes também vêm da internet (por CDN), mas a API que o código consome e trata é a do Gemini.</sub>
 
@@ -118,22 +118,22 @@ O EcoTech atende duas disciplinas do 2º período de Análise e Desenvolvimento 
 
 ## 🌍 Páginas e globo
 
-| Página | Arquivo | O que mostra |
-|---|---|---|
-| Início | `index.html` | Apresentação, objetivos, como funciona, dicas para otimizar a pergunta, o chat, o globo 3D e dois links: "Conheça mais sobre o Meio Ambiente" e "Conheça mais sobre nosso projeto" |
-| Natureza | `assets/infopage.html` | Galeria de 3 fotos com animação de abertura e o explorador de notícias dos 7 continentes |
-| Sobre | `assets/sobre.html` | O que é o EcoTech e as motivações do projeto, com botões de voltar para o início e para o chat |
+| Página   | Arquivo                | O que mostra                                                                                                                                                                       |
+| -------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Início   | `index.html`           | Apresentação, objetivos, como funciona, dicas para otimizar a pergunta, o chat, o globo 3D e dois links: "Conheça mais sobre o Meio Ambiente" e "Conheça mais sobre nosso projeto" |
+| Natureza | `assets/infopage.html` | Galeria de 3 fotos com animação de abertura e o explorador de notícias dos 7 continentes                                                                                           |
+| Sobre    | `assets/sobre.html`    | O que é o EcoTech e as motivações do projeto, com botões de voltar para o início e para o chat                                                                                     |
 
 **O globo da página inicial** gira sozinho, para quando o mouse passa por cima e mostra 6 lugares com ondas verdes pulsando. Clicar em um lugar manda a pergunta dele para o chat e rola a tela até a conversa:
 
-| Lugar | Pergunta enviada ao chat |
-|---|---|
-| Amazônia | Por que a Floresta Amazônica é tão importante para o clima do planeta? |
-| Pantanal | Quais são as maiores ameaças ao Pantanal? |
-| Groenlândia | Por que o derretimento do gelo da Groenlândia preocupa os cientistas? |
-| Saara | O que é desertificação e como ela pode ser evitada? |
-| Barreira de Corais | O que causa o branqueamento dos corais? |
-| Lixo no Pacífico | O que é a grande mancha de lixo do Oceano Pacífico? |
+| Lugar              | Pergunta enviada ao chat                                               |
+| ------------------ | ---------------------------------------------------------------------- |
+| Amazônia           | Por que a Floresta Amazônica é tão importante para o clima do planeta? |
+| Pantanal           | Quais são as maiores ameaças ao Pantanal?                              |
+| Groenlândia        | Por que o derretimento do gelo da Groenlândia preocupa os cientistas?  |
+| Saara              | O que é desertificação e como ela pode ser evitada?                    |
+| Barreira de Corais | O que causa o branqueamento dos corais?                                |
+| Lixo no Pacífico   | O que é a grande mancha de lixo do Oceano Pacífico?                    |
 
 <sub>Lista tirada de `assets/js/globo.js`. No celular o globo continua girando, mas não segue o dedo, para a página rolar normalmente.</sub>
 
@@ -170,17 +170,17 @@ flowchart LR
 
 A pergunta pode chegar de três jeitos: digitada, por uma sugestão ou por um clique no globo. O `app.js` coloca a mensagem na tela, mostra "Pensando..." e trava o botão. O `ai.js` junta a instrução do assistente (só meio ambiente, português claro, sem inventar números) com as últimas 8 mensagens e pede a resposta ao primeiro modelo da lista. Se um modelo falha ou demora demais, ele passa para o próximo.
 
-| Proteção | Como funciona |
-|---|---|
-| Modelo rápido primeiro | `gemini-3.5-flash-lite`, depois `gemini-3.8-flash` e `gemini-flash-latest` |
-| Limite de espera | 25 s por modelo; passou disso, desiste e tenta o próximo |
-| Nova tentativa | Em erro 429 ou 503, espera 1,5 s e tenta o mesmo modelo mais uma vez |
-| Contexto curto | Envia só as 8 mensagens mais recentes |
-| Resposta curta | Até 600 tokens, temperatura 0,7 e a instrução de responder em no máximo dois parágrafos |
-| Texto simples | Pede para não usar Markdown e ainda limpa os `**`, `#` e listas com `*` que escaparem |
-| Antispam | 2 s entre uma pergunta e outra |
-| Filtro de segurança | Se o Gemini bloquear a resposta, o chat pede para reformular a pergunta |
-| Erros em português | Traduz os códigos 400, 403, 429 e 503 |
+| Proteção               | Como funciona                                                                           |
+| ---------------------- | --------------------------------------------------------------------------------------- |
+| Modelo rápido primeiro | `gemini-3.5-flash-lite`, depois `gemini-3.8-flash` e `gemini-flash-latest`              |
+| Limite de espera       | 25 s por modelo; passou disso, desiste e tenta o próximo                                |
+| Nova tentativa         | Em erro 429 ou 503, espera 1,5 s e tenta o mesmo modelo mais uma vez                    |
+| Contexto curto         | Envia só as 8 mensagens mais recentes                                                   |
+| Resposta curta         | Até 600 tokens, temperatura 0,7 e a instrução de responder em no máximo dois parágrafos |
+| Texto simples          | Pede para não usar Markdown e ainda limpa os `**`, `#` e listas com `*` que escaparem   |
+| Antispam               | 2 s entre uma pergunta e outra                                                          |
+| Filtro de segurança    | Se o Gemini bloquear a resposta, o chat pede para reformular a pergunta                 |
+| Erros em português     | Traduz os códigos 400, 403, 429 e 503                                                   |
 
 Saída real (Node.js 22, rodando o `ai.js` do repositório com as respostas da API simuladas, sem chamar a IA):
 
@@ -211,15 +211,15 @@ Na página Natureza, o explorador percorre os 7 continentes: América do Sul, Am
 
 As notícias não vêm de uma API: foram selecionadas à mão e ficam em `assets/data/noticias.js`, no objeto `window.ecotechNewsData`, com uma lista por continente.
 
-| Campo | Tipo no arquivo | Exemplo | Observação |
-|---|---|---|---|
-| *(chave)* | texto | `"south-america"` | Identificador do continente, o mesmo `slug` usado em `infopage.js` |
-| `title` | texto | `"Mexilhão-dourado avança na Amazônia e ameaça o sustento de pescadores"` | Vira o título clicável do card |
-| `url` | texto | `"https://brasil.mongabay.com/2026/11/..."` | Só links `http` e `https` são aceitos; outros fazem o card sumir |
-| `publishedAt` | texto | `"20261104T120000Z"` | Data no formato `AAAAMMDDTHHMMSSZ`; o card usa só os 8 primeiros dígitos |
+| Campo         | Tipo no arquivo | Exemplo                                                                   | Observação                                                               |
+| ------------- | --------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| _(chave)_     | texto           | `"south-america"`                                                         | Identificador do continente, o mesmo `slug` usado em `infopage.js`       |
+| `title`       | texto           | `"Mexilhão-dourado avança na Amazônia e ameaça o sustento de pescadores"` | Vira o título clicável do card                                           |
+| `url`         | texto           | `"https://brasil.mongabay.com/2026/11/..."`                               | Só links `http` e `https` são aceitos; outros fazem o card sumir         |
+| `publishedAt` | texto           | `"20261104T120000Z"`                                                      | Data no formato `AAAAMMDDTHHMMSSZ`; o card usa só os 8 primeiros dígitos |
 
-- **Cobertura:** 21 notícias, 3 por continente, publicadas de fevereiro a novembro de 2026, de 4 sites: `pt.euronews.com` (13), `brasil.mongabay.com` (6), `news.mongabay.com` (1) e `www.antarctica.gov.au` (1).
-- **Peculiaridade:** a notícia sobre plástico em Angola não tem `publishedAt`, então o card dela aparece sem data. O código também aceita `socialimage` (foto do card) e `domain` (nome do site), mas nenhuma notícia usa esses campos hoje.
+-   **Cobertura:** 21 notícias, 3 por continente, publicadas de fevereiro a novembro de 2026, de 4 sites: `pt.euronews.com` (13), `brasil.mongabay.com` (6), `news.mongabay.com` (1) e `www.antarctica.gov.au` (1).
+-   **Peculiaridade:** a notícia sobre plástico em Angola não tem `publishedAt`, então o card dela aparece sem data. O código também aceita `socialimage` (foto do card) e `domain` (nome do site), mas nenhuma notícia usa esses campos hoje.
 
 O mapa é o `assets/images/world-map.svg`, com dados do [Natural Earth](https://www.naturalearthdata.com/) pelo [Menelabs VectorAtlas](https://github.com/melenaos/Menelabs.VectorAtlas). O `infopage.js` carrega o arquivo para conseguir pintar cada continente; se não conseguir, mostra a mesma imagem parada.
 
@@ -229,14 +229,14 @@ O mapa é o `assets/images/world-map.svg`, com dados do [Natural Earth](https://
 
 Projeto acadêmico do 2º período de ADS da UNINASSAU Olinda, feito por 9 pessoas. Cada pessoa trabalhou na própria branch e a liderança juntou tudo na `main` (ver [Contribuindo](#-contribuindo)).
 
-| 👥 Pessoas | 🌐 Páginas | 📍 Lugares no globo | 📰 Notícias | 🤖 Modelos Gemini |
-|:---:|:---:|:---:|:---:|:---:|
-| **9** | **3** | **6** | **21** (7 continentes) | **3** |
+| 👥 Pessoas | 🌐 Páginas | 📍 Lugares no globo |      📰 Notícias       | 🤖 Modelos Gemini |
+| :--------: | :--------: | :-----------------: | :--------------------: | :---------------: |
+|   **9**    |   **3**    |        **6**        | **21** (7 continentes) |       **3**       |
 
 **Liderança**
 
-| Papel | Quem |
-|---|---|
+| Papel               | Quem                                         |
+| ------------------- | -------------------------------------------- |
 | 👑 Líder do projeto | [David Brian](https://github.com/briandevbr) |
 
 <table>
@@ -261,18 +261,18 @@ Projeto acadêmico do 2º período de ADS da UNINASSAU Olinda, feito por 9 pesso
 
 ## ⚙️ Tecnologias usadas
 
-- [HTML5](https://developer.mozilla.org/pt-BR/docs/Web/HTML): estrutura das 3 páginas (Início, Natureza e Sobre)
-- [CSS3](https://developer.mozilla.org/pt-BR/docs/Web/CSS): variáveis de tema, Grid, Flexbox, media queries e animações com `@keyframes`
-- JavaScript com [módulos ES](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Modules): `app.js`, `ai.js` e `globo.js` conversam por `import`/`export`; a [Fetch API](https://developer.mozilla.org/pt-BR/docs/Web/API/Fetch_API) chama o Gemini e o [AbortController](https://developer.mozilla.org/pt-BR/docs/Web/API/AbortController) corta a espera em 25 s
-- [Vue 3](https://vuejs.org/) via CDN ([unpkg](https://unpkg.com/)): chat reativo, sem etapa de build
-- [API Gemini](https://ai.google.dev/gemini-api/docs): respostas do assistente; a chave é criada no [Google AI Studio](https://aistudio.google.com/)
-- [globe.gl](https://github.com/vasturiano/globe.gl) 2.46.2 via CDN: globo 3D da página inicial, com as texturas do planeta do [three-globe](https://github.com/vasturiano/three-globe) 2.45.6
-- [Google Fonts](https://fonts.google.com/): Bodoni Moda e Montserrat no Início e na Natureza; DM Sans e Playfair Display na página Sobre
-- [Natural Earth](https://www.naturalearthdata.com/) via [Menelabs VectorAtlas](https://github.com/melenaos/Menelabs.VectorAtlas): mapa-múndi do explorador de continentes
-- [Unsplash](https://unsplash.com/): foto de floresta no topo da página Sobre, carregada direto do site
-- [GitHub Pages](https://pages.github.com/): hospedagem da [versão web](https://briandevbr.github.io/Ecotech/)
-- [Prettier](https://prettier.io/): padrão de formatação do código
-- Git + GitHub: versionamento, uma branch por pessoa e integração na `main` pela liderança
+-   [HTML5](https://developer.mozilla.org/pt-BR/docs/Web/HTML): estrutura das 3 páginas (Início, Natureza e Sobre)
+-   [CSS3](https://developer.mozilla.org/pt-BR/docs/Web/CSS): variáveis de tema, Grid, Flexbox, media queries e animações com `@keyframes`
+-   JavaScript com [módulos ES](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Modules): `app.js`, `ai.js` e `globo.js` conversam por `import`/`export`; a [Fetch API](https://developer.mozilla.org/pt-BR/docs/Web/API/Fetch_API) chama o Gemini e o [AbortController](https://developer.mozilla.org/pt-BR/docs/Web/API/AbortController) corta a espera em 25 s
+-   [Vue 3](https://vuejs.org/) via CDN ([unpkg](https://unpkg.com/)): chat reativo, sem etapa de build
+-   [API Gemini](https://ai.google.dev/gemini-api/docs): respostas do assistente; a chave é criada no [Google AI Studio](https://aistudio.google.com/)
+-   [globe.gl](https://github.com/vasturiano/globe.gl) 2.46.2 via CDN: globo 3D da página inicial, com as texturas do planeta do [three-globe](https://github.com/vasturiano/three-globe) 2.45.6
+-   [Google Fonts](https://fonts.google.com/): Bodoni Moda e Montserrat no Início e na Natureza; DM Sans e Playfair Display na página Sobre
+-   [Natural Earth](https://www.naturalearthdata.com/) via [Menelabs VectorAtlas](https://github.com/melenaos/Menelabs.VectorAtlas): mapa-múndi do explorador de continentes
+-   [Unsplash](https://unsplash.com/): foto de floresta no topo da página Sobre, carregada direto do site
+-   [GitHub Pages](https://pages.github.com/): hospedagem da [versão web](https://briandevbr.github.io/Ecotech/)
+-   [Prettier](https://prettier.io/): padrão de formatação do código
+-   Git + GitHub: versionamento, uma branch por pessoa e integração na `main` pela liderança
 
 ---
 
@@ -295,8 +295,8 @@ No VS Code, clique com o botão direito no `index.html` e escolha **Open with Li
 
 Duas pegadinhas:
 
-- **Abrir o `index.html` com dois cliques não funciona.** Fora de um servidor, o navegador bloqueia o `app.js` (módulo ES) e o chat aparece como texto cru: `{{ isSending ? "Pensando..." : "Enviar" }}`.
-- **Precisa de internet.** O Vue, o globe.gl, as texturas do planeta e as fontes vêm de CDN.
+-   **Abrir o `index.html` com dois cliques não funciona.** Fora de um servidor, o navegador bloqueia o `app.js` (módulo ES) e o chat aparece como texto cru: `{{ isSending ? "Pensando..." : "Enviar" }}`.
+-   **Precisa de internet.** O Vue, o globe.gl, as texturas do planeta e as fontes vêm de CDN.
 
 ---
 
@@ -321,12 +321,6 @@ style(chat): ajusta layout, divisao e cores das mensagens
 content: adiciona notícias por continente
 feat(vue): adiciona vue 3 via CDN
 ```
-
----
-
-## 📄 Licença
-
-Licença não especificada: o repositório ainda não tem um arquivo `LICENSE`. O mapa-múndi usa dados do [Natural Earth](https://www.naturalearthdata.com/) pelo [Menelabs VectorAtlas](https://github.com/melenaos/Menelabs.VectorAtlas), sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); a foto do topo da página Sobre é da [Unsplash](https://unsplash.com/); as fontes do Google Fonts e as texturas do globo seguem as licenças dos seus próprios autores.
 
 ---
 

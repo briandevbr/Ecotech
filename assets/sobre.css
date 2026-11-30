@@ -296,12 +296,10 @@ a {
         background: white;
     }
 
+    /* "fixed" faz o menu escondido ficar fora da tela sem alargar a página */
     .nav-links {
-        position: absolute;
-        top: 0;
-        right: 0;
-        width: 100%;
-        min-height: 100vh;
+        position: fixed;
+        inset: 0;
         background: #080908;
         flex-direction: column;
         justify-content: center;

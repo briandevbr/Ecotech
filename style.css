@@ -524,6 +524,9 @@ header h1 {
 /* ---------- Botão "Conheça mais" (estilo "EXPLORE MAIS →") ---------- */
 .info-action {
     margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 32px; /* espaço entre os dois links; no celular eles quebram de linha */
 }
 
 .infobtn {

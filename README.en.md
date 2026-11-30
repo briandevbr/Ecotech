@@ -10,10 +10,11 @@
 
 [![Live version](https://img.shields.io/badge/live%20version-online-1FA851?style=flat-square&logo=github&logoColor=white)](https://briandevbr.github.io/Ecotech/)
 [![Status](https://img.shields.io/badge/status-in%20progress-orange?style=flat-square)](#-how-the-chat-answers)
+[![MIT license](https://img.shields.io/badge/license-MIT-yellow?style=flat-square)](./LICENSE)
 [![ADS](https://img.shields.io/badge/ADS-2nd%20semester-8B5CF6?style=flat-square)](#-two-courses-one-project)
 [![Last commit](https://img.shields.io/github/last-commit/briandevbr/Ecotech?style=flat-square&label=last%20commit)](https://github.com/briandevbr/Ecotech/commits/main)
 
-`Vue 3 via CDN · Gemini API · 3D globe · no build step · license not specified`
+`Vue 3 via CDN · Gemini API · 3D globe · no build step · MIT`
 
 **[🌐 Open the live version](https://briandevbr.github.io/Ecotech/)** &nbsp;·&nbsp; **[📘 Course repository](https://github.com/profclovesrocha/dev_ap_int)**
 
@@ -28,6 +29,7 @@
 -   [🗂️ Project Structure](#️-project-structure)
 -   [🗂️ Project Structure - tree](#️-project-structure---tree)
 -   [🎓 Two courses, one project](#-two-courses-one-project)
+-   [🙋 Persona: who uses EcoTech](#-persona-who-uses-ecotech)
 -   [🌍 Pages and globe](#-pages-and-globe)
 -   [💬 How the chat answers](#-how-the-chat-answers)
 -   [🗞️ News by continent](#️-news-by-continent)
@@ -41,26 +43,27 @@
 
 ## 🗂️ Project Structure
 
-| Path                          | Description                                                                                                                                                                                                                                                          |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `index.html`                  | Home page: project presentation, tips in "Como otimizar sua pergunta" (How to optimize your question), the chat with 4 sample questions, the 3D globe and links to the Nature and About pages                                                                        |
-| `style.css`                   | Home page styles in Carlos's design: Bodoni Moda headings, green `#4ade80` as the accent, chat messages, suggestions, globe and two columns from 768 px up, with the globe pinned on the right                                                                       |
-| `assets/infopage.html`        | Nature page: 3-photo gallery (giraffe, forest and tundra) with an opening animation, a shortcuts menu and the continent explorer                                                                                                                                     |
-| `assets/infopage.css`         | Styles and animations of the Nature page                                                                                                                                                                                                                             |
-| `assets/sobre.html`           | About page: what EcoTech is and why the project exists, with a side menu on mobile                                                                                                                                                                                   |
-| `assets/sobre.css`            | About page styles, which used to live inside the HTML: black and white forest photo at the top and Playfair Display headings                                                                                                                                         |
-| `assets/js/app.js`            | Vue 3: keeps the messages, locks sending while the AI thinks, offers the 4 sample questions and mounts the globe once the page has loaded                                                                                                                            |
-| `assets/js/ai.js`             | Talks to the Gemini API: assistant instructions, 3 models in sequence, 25 s wait per model, history of the last 8 messages, Markdown cleanup and errors in Portuguese (see [How the chat answers](#-how-the-chat-answers))                                           |
-| `assets/js/globo.js`          | 3D globe built with [globe.gl](https://github.com/vasturiano/globe.gl): spins on its own, stops under the mouse and has 6 clickable places that send a question to the chat                                                                                          |
-| `assets/js/infopage.js`       | Continent explorer (switch with buttons, keyboard arrows or a swipe on mobile, highlighting the continent on the map), shortcuts menu and animations of the Nature page                                                                                              |
-| `assets/js/config-exemplo.js` | Template for `config.js`, the file holding the Gemini key. The real `config.js` only lives on each person's computer                                                                                                                                                 |
-| `assets/data/noticias.js`     | 21 environmental news items, 3 per continent (see [News by continent](#️-news-by-continent))                                                                                                                                                                         |
-| `assets/images/`              | Logo, the 3 photos of the Nature page, the home page wireframe and the `world-map.svg` used by the explorer                                                                                                                                                          |
-| `assets/readme/`              | Animated header banner in SVG, in Portuguese (`banner-planeta.svg`) and in English (`banner-planeta.en.svg`): starry sky, the curve of the planet with a green atmosphere, waves pulsing on places and the three project phrases, animated with CSS only, no library |
-| `.gitignore`                  | Ignores `config.js`, so the Gemini key never reaches GitHub                                                                                                                                                                                                          |
-| `.prettierrc`                 | [Prettier](https://prettier.io/) settings: 4 spaces, single quotes and lines up to 100 characters                                                                                                                                                                    |
-| `README.en.md`                | This documentation in English                                                                                                                                                                                                                                        |
-| `README.md`                   | This documentation in Portuguese                                                                                                                                                                                                                                     |
+| Path                          | Description                                                                                                                                                                                                                                                                                                                                                                                            |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `index.html`                  | Home page: project presentation, tips in "Como otimizar sua pergunta" (How to optimize your question), the chat with 4 sample questions, the 3D globe and links to the Nature and About pages                                                                                                                                                                                                          |
+| `style.css`                   | Home page styles in Carlos's design: Bodoni Moda headings, green `#4ade80` as the accent, chat messages, suggestions, globe and two columns from 768 px up, with the globe pinned on the right                                                                                                                                                                                                         |
+| `assets/infopage.html`        | Nature page: 3-photo gallery (giraffe, forest and tundra) with an opening animation, a shortcuts menu and the continent explorer                                                                                                                                                                                                                                                                       |
+| `assets/infopage.css`         | Styles and animations of the Nature page                                                                                                                                                                                                                                                                                                                                                               |
+| `assets/sobre.html`           | About page: what EcoTech is and why the project exists, with a side menu on mobile                                                                                                                                                                                                                                                                                                                     |
+| `assets/sobre.css`            | About page styles, which used to live inside the HTML: black and white forest photo at the top and Playfair Display headings                                                                                                                                                                                                                                                                           |
+| `assets/js/app.js`            | Vue 3: keeps the messages, locks sending while the AI thinks, offers the 4 sample questions and mounts the globe once the page has loaded                                                                                                                                                                                                                                                              |
+| `assets/js/ai.js`             | Talks to the Gemini API: assistant instructions, 3 models in sequence, 25 s wait per model, history of the last 8 messages, Markdown cleanup and errors in Portuguese (see [How the chat answers](#-how-the-chat-answers))                                                                                                                                                                             |
+| `assets/js/globo.js`          | 3D globe built with [globe.gl](https://github.com/vasturiano/globe.gl): spins on its own, stops under the mouse and has 6 clickable places that send a question to the chat                                                                                                                                                                                                                            |
+| `assets/js/infopage.js`       | Continent explorer (switch with buttons, keyboard arrows or a swipe on mobile, highlighting the continent on the map), shortcuts menu and animations of the Nature page                                                                                                                                                                                                                                |
+| `assets/js/config-exemplo.js` | Template for `config.js`, the file holding the Gemini key. The real `config.js` only lives on each person's computer                                                                                                                                                                                                                                                                                   |
+| `assets/data/noticias.js`     | 21 environmental news items, 3 per continent (see [News by continent](#️-news-by-continent))                                                                                                                                                                                                                                                                                                           |
+| `assets/images/`              | Logo, the 3 photos of the Nature page, the home page wireframe and the `world-map.svg` used by the explorer                                                                                                                                                                                                                                                                                            |
+| `assets/readme/`              | README images: the animated header banner in SVG, in Portuguese (`banner-planeta.svg`) and in English (`banner-planeta.en.svg`), with a starry sky, the curve of the planet with a green atmosphere, waves pulsing on places and the three project phrases, animated with CSS only, no library; and the persona with the empathy map (`persona-julia.webp`, see [Persona](#-persona-who-uses-ecotech)) |
+| `.gitignore`                  | Ignores `config.js`, so the Gemini key never reaches GitHub                                                                                                                                                                                                                                                                                                                                            |
+| `.prettierrc`                 | [Prettier](https://prettier.io/) settings: 4 spaces, single quotes and lines up to 100 characters                                                                                                                                                                                                                                                                                                      |
+| `LICENSE`                     | Text of the project's MIT license                                                                                                                                                                                                                                                                                                                                                                      |
+| `README.en.md`                | This documentation in English                                                                                                                                                                                                                                                                                                                                                                          |
+| `README.md`                   | This documentation in Portuguese                                                                                                                                                                                                                                                                                                                                                                       |
 
 ---
 
@@ -88,7 +91,8 @@
 │  │  └── ⚙️ infopage.js
 │  ├── 📁 readme
 │  │  ├── 🖼️ banner-planeta.en.svg
-│  │  └── 🖼️ banner-planeta.svg
+│  │  ├── 🖼️ banner-planeta.svg
+│  │  └── 🖼️ persona-julia.webp
 │  ├── 🎨 infopage.css
 │  ├── 🌐 infopage.html
 │  ├── 🎨 sobre.css
@@ -96,6 +100,7 @@
 ├── 🔧 .gitignore
 ├── 🔧 .prettierrc
 ├── 🌐 index.html
+├── 🗒️ LICENSE
 ├── 🇺🇸 README.en.md
 ├── 🇧🇷 README.md
 └── 🎨 style.css
@@ -113,6 +118,27 @@ EcoTech meets the requirements of two 2nd-semester courses of Systems Analysis a
 | Front End Frameworks                                                                                                                        | Alamy   | A website with a ChatBot, built with any framework        | The home page chat is built with [Vue 3](https://vuejs.org/) in `assets/js/app.js`: reactive messages, a button locked while the AI thinks and sample questions |
 
 <sub>The globe and the fonts also come from the internet (through a CDN), but the API the code consumes and handles is Gemini.</sub>
+
+---
+
+## 🙋 Persona: who uses EcoTech
+
+EcoTech's persona is **Júlia Martins**: 20 years old, a student from Olinda (PE, Brazil). She worries about the planet's future and wants to make more sustainable choices, but feels she still knows little and gets frustrated by technical, long or hard-to-understand texts. The chat was designed for her.
+
+![EcoTech persona and empathy map, in Portuguese: Júlia Martins, 20, a student from Olinda, with her goal, needs, behavior, frustration, what she thinks and feels, sees, hears, says and does, pains, gains and how she connects to EcoTech](./assets/readme/persona-julia.webp)
+
+<sub>Persona and empathy map, in Portuguese: what Júlia thinks and feels, sees, hears, says and does, her pains, her gains and her path to EcoTech.</sub>
+
+**Her path:** looks for information about the environment → uses EcoTech to ask questions and learn → adopts sustainable habits and shares what she learned.
+
+**From the empathy map to the code.** Each of Júlia's pains has an answer in EcoTech:
+
+| What bothers Júlia                             | How EcoTech answers                                                                                                                                         |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Technical, long or hard-to-understand texts    | The assistant answers in plain Portuguese, in at most two short paragraphs and without Markdown (rules 1, 5 and 6 of the instructions in `assets/js/ai.js`) |
+| Hard to find reliable information              | The instructions say not to make up data and to say so when unsure about a number (rule 4)                                                                  |
+| Little time to keep informed                   | 4 suggested questions and 6 places on the globe send a question with one click (see [Pages and globe](#-pages-and-globe))                                   |
+| Feeling powerless about environmental problems | Every answer connects the topic to everyday examples and practical ways to help (rule 2)                                                                    |
 
 ---
 
@@ -323,6 +349,10 @@ style(chat): ajusta layout, divisao e cores das mensagens
 content: adiciona notícias por continente
 feat(vue): adiciona vue 3 via CDN
 ```
+
+## 📄 License
+
+Distributed under the [MIT](./LICENSE) license: use, study and adapt it freely, keeping the copyright notice. The header banner was made for the project and follows the same license. The world map uses [Natural Earth](https://www.naturalearthdata.com/) data through [Menelabs VectorAtlas](https://github.com/melenaos/Menelabs.VectorAtlas), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the photo at the top of the About page comes from [Unsplash](https://unsplash.com/); the Google Fonts and the globe textures follow their own authors' licenses.
 
 ---
 

@@ -10,10 +10,11 @@
 
 [![Versão web](https://img.shields.io/badge/vers%C3%A3o%20web-online-1FA851?style=flat-square&logo=github&logoColor=white)](https://briandevbr.github.io/Ecotech/)
 [![Status](https://img.shields.io/badge/status-em%20andamento-orange?style=flat-square)](#-como-o-chat-responde)
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-yellow?style=flat-square)](./LICENSE)
 [![ADS](https://img.shields.io/badge/ADS-2%C2%BA%20per%C3%ADodo-8B5CF6?style=flat-square)](#-duas-disciplinas-um-projeto)
 [![Último commit](https://img.shields.io/github/last-commit/briandevbr/Ecotech?style=flat-square&label=%C3%BAltimo%20commit)](https://github.com/briandevbr/Ecotech/commits/main)
 
-`Vue 3 via CDN · API Gemini · globo 3D · sem build · licença não especificada`
+`Vue 3 via CDN · API Gemini · globo 3D · sem build · MIT`
 
 **[🌐 Abrir a versão web](https://briandevbr.github.io/Ecotech/)** &nbsp;·&nbsp; **[📘 Repositório da disciplina](https://github.com/profclovesrocha/dev_ap_int)**
 
@@ -28,6 +29,7 @@ O **EcoTech** é uma plataforma de educação ambiental: um chatbot com a IA do 
 -   [🗂️ Estrutura do Projeto](#️-estrutura-do-projeto)
 -   [🗂️ Estrutura do Projeto - tree](#️-estrutura-do-projeto---tree)
 -   [🎓 Duas disciplinas, um projeto](#-duas-disciplinas-um-projeto)
+-   [🙋 Persona: quem usa o EcoTech](#-persona-quem-usa-o-ecotech)
 -   [🌍 Páginas e globo](#-páginas-e-globo)
 -   [💬 Como o chat responde](#-como-o-chat-responde)
 -   [🗞️ Notícias por continente](#️-notícias-por-continente)
@@ -41,26 +43,27 @@ O **EcoTech** é uma plataforma de educação ambiental: um chatbot com a IA do 
 
 ## 🗂️ Estrutura do Projeto
 
-| Caminho                       | Descrição                                                                                                                                                                                                                                                         |
-| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `index.html`                  | Página inicial: apresentação do projeto, dicas em "Como otimizar sua pergunta", o chat com 4 perguntas de exemplo, o globo 3D e os links para as páginas Natureza e Sobre                                                                                         |
-| `style.css`                   | Estilos da página inicial no visual do Carlos: títulos em Bodoni Moda, verde `#4ade80` como destaque, mensagens do chat, sugestões, globo e duas colunas a partir de 768 px, com o globo fixo à direita                                                           |
-| `assets/infopage.html`        | Página Natureza: galeria de 3 fotos (girafa, floresta e tundra) com animação de abertura, menu de atalhos e o explorador de continentes                                                                                                                           |
-| `assets/infopage.css`         | Estilos e animações da página Natureza                                                                                                                                                                                                                            |
-| `assets/sobre.html`           | Página Sobre: o que é o EcoTech e as motivações do projeto, com menu lateral no celular                                                                                                                                                                           |
-| `assets/sobre.css`            | Estilos da página Sobre, que antes ficavam dentro do HTML: foto de floresta em preto e branco no topo e títulos em Playfair Display                                                                                                                               |
-| `assets/js/app.js`            | Vue 3: guarda as mensagens, bloqueia o envio enquanto a IA pensa, oferece as 4 perguntas de exemplo e monta o globo quando a página termina de carregar                                                                                                           |
-| `assets/js/ai.js`             | Conversa com a API Gemini: instrução do assistente, 3 modelos em sequência, 25 s de espera por modelo, histórico das 8 últimas mensagens, limpeza de Markdown e erros em português (ver [Como o chat responde](#-como-o-chat-responde))                           |
-| `assets/js/globo.js`          | Globo 3D com [globe.gl](https://github.com/vasturiano/globe.gl): gira sozinho, para com o mouse em cima e tem 6 lugares clicáveis que mandam uma pergunta para o chat                                                                                             |
-| `assets/js/infopage.js`       | Explorador de continentes (troca por botão, setas do teclado ou deslize no celular e acende o continente no mapa), menu de atalhos e animações da página Natureza                                                                                                 |
-| `assets/js/config-exemplo.js` | Modelo do `config.js`, o arquivo com a chave do Gemini. O `config.js` de verdade fica só no computador de cada pessoa                                                                                                                                             |
-| `assets/data/noticias.js`     | 21 notícias ambientais, 3 por continente (ver [Notícias por continente](#️-notícias-por-continente))                                                                                                                                                              |
-| `assets/images/`              | Logo, as 3 fotos da página Natureza, o wireframe da página inicial e o `world-map.svg` usado no explorador                                                                                                                                                        |
-| `assets/readme/`              | Banner animado do cabeçalho em SVG, em português (`banner-planeta.svg`) e em inglês (`banner-planeta.en.svg`): céu estrelado, a curva do planeta com atmosfera verde, ondas pulsando nos lugares e as três frases do projeto, animados só com CSS, sem biblioteca |
-| `.gitignore`                  | Ignora o `config.js`, para a chave do Gemini nunca ir para o GitHub                                                                                                                                                                                               |
-| `.prettierrc`                 | Padrão do [Prettier](https://prettier.io/): 4 espaços, aspas simples e linhas de até 100 caracteres                                                                                                                                                               |
-| `README.en.md`                | Esta documentação em inglês                                                                                                                                                                                                                                       |
-| `README.md`                   | Esta documentação em português                                                                                                                                                                                                                                    |
+| Caminho                       | Descrição                                                                                                                                                                                                                                                                                                                                                                                         |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `index.html`                  | Página inicial: apresentação do projeto, dicas em "Como otimizar sua pergunta", o chat com 4 perguntas de exemplo, o globo 3D e os links para as páginas Natureza e Sobre                                                                                                                                                                                                                         |
+| `style.css`                   | Estilos da página inicial no visual do Carlos: títulos em Bodoni Moda, verde `#4ade80` como destaque, mensagens do chat, sugestões, globo e duas colunas a partir de 768 px, com o globo fixo à direita                                                                                                                                                                                           |
+| `assets/infopage.html`        | Página Natureza: galeria de 3 fotos (girafa, floresta e tundra) com animação de abertura, menu de atalhos e o explorador de continentes                                                                                                                                                                                                                                                           |
+| `assets/infopage.css`         | Estilos e animações da página Natureza                                                                                                                                                                                                                                                                                                                                                            |
+| `assets/sobre.html`           | Página Sobre: o que é o EcoTech e as motivações do projeto, com menu lateral no celular                                                                                                                                                                                                                                                                                                           |
+| `assets/sobre.css`            | Estilos da página Sobre, que antes ficavam dentro do HTML: foto de floresta em preto e branco no topo e títulos em Playfair Display                                                                                                                                                                                                                                                               |
+| `assets/js/app.js`            | Vue 3: guarda as mensagens, bloqueia o envio enquanto a IA pensa, oferece as 4 perguntas de exemplo e monta o globo quando a página termina de carregar                                                                                                                                                                                                                                           |
+| `assets/js/ai.js`             | Conversa com a API Gemini: instrução do assistente, 3 modelos em sequência, 25 s de espera por modelo, histórico das 8 últimas mensagens, limpeza de Markdown e erros em português (ver [Como o chat responde](#-como-o-chat-responde))                                                                                                                                                           |
+| `assets/js/globo.js`          | Globo 3D com [globe.gl](https://github.com/vasturiano/globe.gl): gira sozinho, para com o mouse em cima e tem 6 lugares clicáveis que mandam uma pergunta para o chat                                                                                                                                                                                                                             |
+| `assets/js/infopage.js`       | Explorador de continentes (troca por botão, setas do teclado ou deslize no celular e acende o continente no mapa), menu de atalhos e animações da página Natureza                                                                                                                                                                                                                                 |
+| `assets/js/config-exemplo.js` | Modelo do `config.js`, o arquivo com a chave do Gemini. O `config.js` de verdade fica só no computador de cada pessoa                                                                                                                                                                                                                                                                             |
+| `assets/data/noticias.js`     | 21 notícias ambientais, 3 por continente (ver [Notícias por continente](#️-notícias-por-continente))                                                                                                                                                                                                                                                                                              |
+| `assets/images/`              | Logo, as 3 fotos da página Natureza, o wireframe da página inicial e o `world-map.svg` usado no explorador                                                                                                                                                                                                                                                                                        |
+| `assets/readme/`              | Imagens do README: o banner animado do cabeçalho em SVG, em português (`banner-planeta.svg`) e em inglês (`banner-planeta.en.svg`), com céu estrelado, a curva do planeta com atmosfera verde, ondas pulsando nos lugares e as três frases do projeto, animados só com CSS, sem biblioteca; e a persona com o mapa de empatia (`persona-julia.webp`, ver [Persona](#-persona-quem-usa-o-ecotech)) |
+| `.gitignore`                  | Ignora o `config.js`, para a chave do Gemini nunca ir para o GitHub                                                                                                                                                                                                                                                                                                                               |
+| `.prettierrc`                 | Padrão do [Prettier](https://prettier.io/): 4 espaços, aspas simples e linhas de até 100 caracteres                                                                                                                                                                                                                                                                                               |
+| `LICENSE`                     | Texto da licença MIT do projeto                                                                                                                                                                                                                                                                                                                                                                   |
+| `README.en.md`                | Esta documentação em inglês                                                                                                                                                                                                                                                                                                                                                                       |
+| `README.md`                   | Esta documentação em português                                                                                                                                                                                                                                                                                                                                                                    |
 
 ---
 
@@ -88,7 +91,8 @@ O **EcoTech** é uma plataforma de educação ambiental: um chatbot com a IA do 
 │  │  └── ⚙️ infopage.js
 │  ├── 📁 readme
 │  │  ├── 🖼️ banner-planeta.en.svg
-│  │  └── 🖼️ banner-planeta.svg
+│  │  ├── 🖼️ banner-planeta.svg
+│  │  └── 🖼️ persona-julia.webp
 │  ├── 🎨 infopage.css
 │  ├── 🌐 infopage.html
 │  ├── 🎨 sobre.css
@@ -96,6 +100,7 @@ O **EcoTech** é uma plataforma de educação ambiental: um chatbot com a IA do 
 ├── 🔧 .gitignore
 ├── 🔧 .prettierrc
 ├── 🌐 index.html
+├── 🗒️ LICENSE
 ├── 🇺🇸 README.en.md
 ├── 🇧🇷 README.md
 └── 🎨 style.css
@@ -113,6 +118,27 @@ O EcoTech atende duas disciplinas do 2º período de Análise e Desenvolvimento 
 | Front End Frameworks                                                                                       | Alamy     | Um site com ChatBot, feito com qualquer framework        | O chat da página inicial é feito com [Vue 3](https://vuejs.org/) em `assets/js/app.js`: mensagens reativas, botão travado enquanto a IA pensa e perguntas de exemplo |
 
 <sub>O globo e as fontes também vêm da internet (por CDN), mas a API que o código consome e trata é a do Gemini.</sub>
+
+---
+
+## 🙋 Persona: quem usa o EcoTech
+
+A persona do EcoTech é a **Júlia Martins**: 20 anos, estudante, de Olinda (PE). Ela se preocupa com o futuro do planeta e quer fazer escolhas mais sustentáveis, mas sente que ainda sabe pouco e se frustra com textos técnicos, longos ou difíceis de entender. O chat foi pensado para ela.
+
+![Persona e mapa de empatia do EcoTech: Júlia Martins, 20 anos, estudante de Olinda (PE), com objetivo, necessidades, comportamento, frustração, o que pensa e sente, vê, ouve, fala e faz, dores, ganhos e como se conecta ao EcoTech](./assets/readme/persona-julia.webp)
+
+<sub>Persona e mapa de empatia: o que a Júlia pensa e sente, vê, ouve, fala e faz, as dores, os ganhos e o caminho dela até o EcoTech.</sub>
+
+**O caminho dela:** busca informações sobre meio ambiente → usa o EcoTech para tirar dúvidas e aprender → adota práticas sustentáveis e compartilha o que aprendeu.
+
+**Do mapa de empatia para o código.** Cada dor da Júlia tem uma resposta no EcoTech:
+
+| O que incomoda a Júlia                                 | Como o EcoTech responde                                                                                                                          |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Textos técnicos, longos ou difíceis de entender        | O assistente responde em português claro, em no máximo dois parágrafos curtos e sem Markdown (regras 1, 5 e 6 da instrução em `assets/js/ai.js`) |
+| Dificuldade em encontrar informações confiáveis        | A instrução manda não inventar dados e avisar quando não tiver certeza de um número (regra 4)                                                    |
+| Falta de tempo para se informar                        | 4 sugestões de pergunta e 6 lugares no globo enviam a pergunta com um clique (ver [Páginas e globo](#-páginas-e-globo))                          |
+| Sensação de impotência diante dos problemas ambientais | Cada resposta liga o assunto a exemplos do dia a dia e a formas práticas de ajudar (regra 2)                                                     |
 
 ---
 
@@ -321,6 +347,10 @@ style(chat): ajusta layout, divisao e cores das mensagens
 content: adiciona notícias por continente
 feat(vue): adiciona vue 3 via CDN
 ```
+
+## 📄 Licença
+
+Distribuído sob a licença [MIT](./LICENSE): use, estude e adapte à vontade, mantendo o aviso de copyright. O banner do cabeçalho foi feito para o projeto e segue a mesma licença. O mapa-múndi usa dados do [Natural Earth](https://www.naturalearthdata.com/) pelo [Menelabs VectorAtlas](https://github.com/melenaos/Menelabs.VectorAtlas), sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); a foto do topo da página Sobre é da [Unsplash](https://unsplash.com/); as fontes do Google Fonts e as texturas do globo seguem as licenças dos seus próprios autores.
 
 ---
 

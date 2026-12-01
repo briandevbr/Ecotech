@@ -507,6 +507,19 @@ window.addEventListener('load', () => {
         }
     }
 
+    function safeImageURL(value) {
+        if (typeof value !== 'string') return '';
+        try {
+            const isRelativePath = !/^[a-z][a-z\d+.-]*:/i.test(value) && !value.startsWith('//');
+            const url = new URL(value, document.baseURI);
+            const isWebURL = url.protocol === 'https:' || url.protocol === 'http:';
+            const isLocalFile = url.protocol === 'file:' && isRelativePath;
+            return isWebURL || isLocalFile ? url.href : '';
+        } catch {
+            return '';
+        }
+    }
+
     function createStoryCard(article) {
         const articleURL = safeHttpURL(article.url);
         const title = typeof article.title === 'string' ? article.title.trim() : '';
@@ -515,7 +528,7 @@ window.addEventListener('load', () => {
         const card = document.createElement('article');
         card.className = 'story-card';
 
-        const imageURL = safeHttpURL(article.socialimage);
+        const imageURL = safeImageURL(article.socialimage);
         if (imageURL) {
             const image = document.createElement('img');
             image.className = 'story-card__image';

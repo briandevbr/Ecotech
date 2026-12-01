@@ -205,13 +205,12 @@ body {
     margin-top: 6vh;
 }
 
-/* fotos laterais: desfocadas e escurecidas */
+
 .gallery__item--side img {
     filter: blur(6px) brightness(0.5);
     transform: scale(1.08);
 }
 
-/* ---------- Textos ---------- */
 .hero__text {
     position: absolute;
     top: 50%;

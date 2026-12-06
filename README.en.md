@@ -32,6 +32,7 @@
 -   [🙋 Persona: who uses EcoTech](#-persona-who-uses-ecotech)
 -   [🌍 Pages and globe](#-pages-and-globe)
 -   [💬 How the chat answers](#-how-the-chat-answers)
+-   [🧠 How Vue works in EcoTech](#-how-vue-works-in-ecotech)
 -   [🗞️ News by continent](#️-news-by-continent)
 -   [👥 EcoTech team](#-ecotech-team)
 -   [⚙️ Technologies used](#️-technologies-used)
@@ -230,6 +231,115 @@ todos travados (sem resposta)   → A IA demorou demais para responder. Tente no
 
 > [!NOTE]
 > The key travels inside the request address (`...:generateContent?key=...`), so anyone who opens the browser's developer tools (F12 → Network) can see it. That is why `config.js` is not published, and on the [live version](https://briandevbr.github.io/Ecotech/) the chat replies "Erro de autenticação na chave da API" (API key authentication error). The middle server in the diagram is what will fix this.
+
+---
+
+## 🧠 How Vue works in EcoTech
+
+[Vue 3](https://vuejs.org/) draws the home page chat. `app.js` only changes the data (the message list and whether the AI is answering), and Vue updates the screen on its own. The answer itself is written by Gemini, called by `ai.js`, which is plain JavaScript.
+
+**What a framework solves.** Without a framework, every message has to be built by hand: create the elements, fill in the text and attach them to the page. Up to commit [`1cd0505`](https://github.com/briandevbr/Ecotech/commit/1cd0505) (Nov 27, 2026), `ai.js` did exactly that with `document.createElement` and `appendChild`. With Vue, `index.html` becomes a template with markers, and the screen follows the data: a new message in the list means a new bubble on screen. That is **reactivity**.
+
+**Why via CDN, with no build.** EcoTech is HTML, CSS and JavaScript served as they are, GitHub Pages included, with no Node.js or npm. Vue comes in the same way: one line in `index.html` loads the global build from [unpkg](https://unpkg.com/), and the template is written in the HTML itself, with no `.vue` files to compile. Vue (line 129) loads before the other scripts, and `app.js` (line 132) comes last: it is an ES module, which only runs after the whole page has been read.
+
+<sub>The `vue@3/dist/vue.global.js` address always fetches the latest version 3, as the development file. That is why the console shows the warning "You are running a development build of Vue".</sub>
+
+**Vue tools in `app.js`.** Line 4 takes the tools from the global variable created by the CDN: `const { createApp, ref, reactive, nextTick, onMounted } = Vue;`
+
+| Tool                           | `app.js` lines | What for                                                                                                                           |
+| ------------------------------ | -------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `createApp` + `.mount("#app")` | 6 and 110      | Creates the app and attaches it to the `<main id="app">` in `index.html` (lines 23 to 123); the header and footer stay outside Vue |
+| `ref`                          | 8 to 13        | The chat's reactive data (table below) and labels for 3 page elements: message list, input and globe                               |
+| `reactive`                     | 71             | The temporary "Pensando..." (Thinking...) bubble, whose text changes when the answer arrives                                       |
+| `nextTick`                     | 16 and 90      | Waits for Vue to update the screen before scrolling the chat and giving the cursor back to the input                               |
+| `onMounted`                    | 43             | Builds the globe only after Vue has drawn the page                                                                                 |
+
+**The chat state.** Three `ref`s hold everything that changes on screen, and the `return` on lines 98 to 108 hands this data to the HTML:
+
+| Data        | Line | Holds                                              | Where it shows                                                         |
+| ----------- | ---- | -------------------------------------------------- | ---------------------------------------------------------------------- |
+| `userInput` | 8    | The typed text                                     | Question input; the Send button only turns on when there is text       |
+| `isSending` | 9    | Whether the AI is answering                        | The button turns into "Pensando..." and the input and suggestions lock |
+| `messages`  | 10   | The message list (`id`, `sender`, `label`, `text`) | The chat bubbles                                                       |
+
+**The template markers**, all in `index.html`:
+
+| Marker            | What it does                                    | Lines           | Part of the screen                                                    |
+| ----------------- | ----------------------------------------------- | --------------- | --------------------------------------------------------------------- |
+| `{{ }}`           | Shows the value of a piece of data              | 69, 70, 94, 107 | Label and text of each bubble, button text and each suggestion's text |
+| `v-for` + `:key`  | Repeats the block for each item of a list       | 68, 100 and 101 | One bubble per message and one button per suggestion                  |
+| `v-model`         | Binds the input to `userInput` both ways        | 87              | Question input                                                        |
+| `:class`          | Picks the class based on the data               | 68 and 70       | The asker's bubble or EcoTech's, through `msg.sender`                 |
+| `:disabled`       | Turns the element on and off based on the data  | 90, 93 and 104  | Input, Send button and suggestions                                    |
+| `@submit.prevent` | Calls `handleSubmit` without reloading the page | 78              | Form                                                                  |
+| `@click`          | Calls `usarSugestao(sugestao)`                  | 105             | Suggestion buttons                                                    |
+| `ref`             | Names the element so JavaScript can find it     | 67, 85 and 113  | Message list, input and globe area                                    |
+
+**The path of a message.**
+
+```mermaid
+flowchart LR
+  A["question input<br/>v-model → userInput"] --> B["handleSubmit<br/>@submit.prevent"]
+  B --> C["messages.push(...)<br/>isSending = true"]
+  C --> D["sendToGemini(text)<br/>ai.js"]
+  D --> E["loadingMessage.text<br/>= answer"]
+  E --> F["isSending = false"]
+  C --> T1(["2 new bubbles<br/>and Pensando... button"])
+  E --> T2(["the same bubble<br/>shows the answer"])
+  F --> T3(["Send button<br/>and input unlocked"])
+  classDef done stroke:#1FA851,stroke-width:2px
+  class A,B,C,D,E,F,T1,T2,T3 done
+```
+
+<sub>Rectangle = what `app.js` does · pill = what Vue redraws on its own, with no `createElement`</sub>
+
+No line in `app.js` tells the button to change its text or creates a bubble: the code only touches `messages` and `isSending`, and Vue redraws the parts of the template that use that data. The diagram in [How the chat answers](#-how-the-chat-answers) shows the other side, what happens inside `ai.js`.
+
+The template of each bubble (`index.html`, lines 67 to 72, with comments):
+
+```html
+<section id="chat-messages" ref="chatMessagesRef" class="respostas" aria-live="polite">
+    <!-- one block per item in messages; the class changes with the sender -->
+    <div v-for="msg in messages" :key="msg.id" :class="['message-group', msg.sender]">
+        <span class="message-label">{{ msg.label }}</span>
+        <div :class="['message', msg.sender]">{{ msg.text }}</div>
+    </div>
+</section>
+```
+
+And what `app.js` does on send (`handleSubmit`, lines 61 to 95, trimmed and commented):
+
+```js
+messages.value.push({ // the question joins the list and v-for draws the bubble
+  id: `${Date.now()}-${Math.random()}`,
+  sender: "user",
+  label: "You:",
+  text
+});
+
+userInput.value = "";   // v-model clears the input
+isSending.value = true; // the button turns into "Pensando..." and everything locks
+
+const loadingMessage = reactive({ // temporary bubble, reactive too
+  id: `${Date.now()}-${Math.random()}`,
+  sender: "bot",
+  label: "Ecotech:",
+  text: "Pensando..."
+});
+messages.value.push(loadingMessage);
+
+try {
+  const reply = await sendToGemini(text); // ai.js talks to Gemini
+  loadingMessage.text = reply;            // the same bubble changes its text
+} catch (error) {
+  // ... error message in Portuguese, in the same bubble
+} finally {
+  isSending.value = false; // the button goes back to "Enviar" (Send)
+  // ... gives the cursor back to the input and scrolls the chat
+}
+```
+
+**Where Vue is not used.** `ai.js` (talks to Gemini), `globo.js` (globe with globe.gl) and the Nature and About pages do not use Vue. For the globe, `app.js` only calls `iniciarGlobo` in `onMounted` and receives the questions from the clicks.
 
 ---
 

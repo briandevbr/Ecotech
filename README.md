@@ -32,6 +32,7 @@ O **EcoTech** é uma plataforma de educação ambiental: um chatbot com a IA do 
 -   [🙋 Persona: quem usa o EcoTech](#-persona-quem-usa-o-ecotech)
 -   [🌍 Páginas e globo](#-páginas-e-globo)
 -   [💬 Como o chat responde](#-como-o-chat-responde)
+-   [🧠 Como o Vue funciona no EcoTech](#-como-o-vue-funciona-no-ecotech)
 -   [🗞️ Notícias por continente](#️-notícias-por-continente)
 -   [👥 Time EcoTech](#-time-ecotech)
 -   [⚙️ Tecnologias usadas](#️-tecnologias-usadas)
@@ -228,6 +229,115 @@ todos travados (sem resposta)   → A IA demorou demais para responder. Tente no
 
 > [!NOTE]
 > A chave vai dentro do endereço da requisição (`...:generateContent?key=...`), então qualquer pessoa que abrir as ferramentas do navegador (F12 → Network) consegue vê-la. Por isso o `config.js` não é publicado, e na [versão web](https://briandevbr.github.io/Ecotech/) o chat responde "Erro de autenticação na chave da API". O servidor intermediário do diagrama é o que vai resolver isso.
+
+---
+
+## 🧠 Como o Vue funciona no EcoTech
+
+O [Vue 3](https://vuejs.org/) desenha o chat da página inicial. O `app.js` só altera os dados (a lista de mensagens e se a IA está respondendo), e o Vue atualiza a tela sozinho. Quem escreve a resposta é o Gemini, chamado pelo `ai.js`, que é JavaScript comum.
+
+**O que um framework resolve.** Sem framework, cada mensagem precisa ser montada à mão: criar os elementos, preencher o texto e encaixar na página. Até o commit [`1cd0505`](https://github.com/briandevbr/Ecotech/commit/1cd0505) (27/11/2026), o `ai.js` fazia isso com `document.createElement` e `appendChild`. Com o Vue, o `index.html` vira um molde com marcações, e a tela acompanha os dados: entrou uma mensagem na lista, aparece um balão novo. Isso é **reatividade**.
+
+**Por que via CDN, sem build.** O EcoTech é HTML, CSS e JavaScript servidos direto, inclusive no GitHub Pages, sem Node.js nem npm. O Vue entra do mesmo jeito: uma linha no `index.html` baixa a versão global do [unpkg](https://unpkg.com/), e o molde é escrito no próprio HTML, sem arquivos `.vue` para compilar. O Vue (linha 129) carrega antes dos outros scripts, e o `app.js` (linha 132) vem por último: ele é um módulo ES, que só roda depois que a página inteira foi lida.
+
+<sub>O endereço `vue@3/dist/vue.global.js` sempre busca a versão 3 mais recente, no arquivo de desenvolvimento. Por isso o console mostra o aviso "You are running a development build of Vue".</sub>
+
+**Ferramentas do Vue no `app.js`.** A linha 4 tira as ferramentas da variável global criada pelo CDN: `const { createApp, ref, reactive, nextTick, onMounted } = Vue;`
+
+| Ferramenta                     | Linhas do `app.js` | Para quê                                                                                                             |
+| ------------------------------ | ------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| `createApp` + `.mount("#app")` | 6 e 110            | Cria o app e liga ao `<main id="app">` do `index.html` (linhas 23 a 123); o cabeçalho e o rodapé ficam fora do Vue   |
+| `ref`                          | 8 a 13             | Os dados reativos do chat (tabela abaixo) e as etiquetas de 3 elementos da página: lista de mensagens, campo e globo |
+| `reactive`                     | 71                 | O balão provisório "Pensando...", que troca de texto quando a resposta chega                                         |
+| `nextTick`                     | 16 e 90            | Espera o Vue atualizar a tela antes de rolar o chat e de devolver o cursor ao campo                                  |
+| `onMounted`                    | 43                 | Monta o globo só depois que o Vue desenhou a página                                                                  |
+
+**O estado do chat.** Três `ref` guardam tudo o que muda na tela, e o `return` das linhas 98 a 108 entrega esses dados ao HTML:
+
+| Dado        | Linha | Guarda                                                 | Onde aparece                                               |
+| ----------- | ----- | ------------------------------------------------------ | ---------------------------------------------------------- |
+| `userInput` | 8     | O texto digitado                                       | Campo de pergunta; o botão Enviar só liga quando há texto  |
+| `isSending` | 9     | Se a IA está respondendo                               | O botão vira "Pensando..." e o campo e as sugestões travam |
+| `messages`  | 10    | A lista de mensagens (`id`, `sender`, `label`, `text`) | Os balões do chat                                          |
+
+**As marcações do molde**, todas no `index.html`:
+
+| Marcação          | O que faz                                      | Linhas          | Parte da tela                                                         |
+| ----------------- | ---------------------------------------------- | --------------- | --------------------------------------------------------------------- |
+| `{{ }}`           | Mostra o valor de um dado                      | 69, 70, 94, 107 | Rótulo e texto de cada balão, texto do botão e texto de cada sugestão |
+| `v-for` + `:key`  | Repete o bloco para cada item da lista         | 68, 100 e 101   | Um balão por mensagem e um botão por sugestão                         |
+| `v-model`         | Liga o campo ao `userInput` nos dois sentidos  | 87              | Campo de pergunta                                                     |
+| `:class`          | Escolhe a classe conforme o dado               | 68 e 70         | Balão de quem perguntou ou do EcoTech, pelo `msg.sender`              |
+| `:disabled`       | Liga e desliga o elemento conforme o dado      | 90, 93 e 104    | Campo, botão Enviar e sugestões                                       |
+| `@submit.prevent` | Chama `handleSubmit` sem recarregar a página   | 78              | Formulário                                                            |
+| `@click`          | Chama `usarSugestao(sugestao)`                 | 105             | Botões de sugestão                                                    |
+| `ref`             | Dá um nome ao elemento para o JavaScript achar | 67, 85 e 113    | Lista de mensagens, campo e espaço do globo                           |
+
+**O caminho de uma mensagem.**
+
+```mermaid
+flowchart LR
+  A["campo de pergunta<br/>v-model → userInput"] --> B["handleSubmit<br/>@submit.prevent"]
+  B --> C["messages.push(...)<br/>isSending = true"]
+  C --> D["sendToGemini(text)<br/>ai.js"]
+  D --> E["loadingMessage.text<br/>= resposta"]
+  E --> F["isSending = false"]
+  C --> T1(["2 balões novos<br/>e botão Pensando..."])
+  E --> T2(["o mesmo balão<br/>mostra a resposta"])
+  F --> T3(["botão Enviar<br/>e campo liberados"])
+  classDef done stroke:#1FA851,stroke-width:2px
+  class A,B,C,D,E,F,T1,T2,T3 done
+```
+
+<sub>Retângulo = o que o `app.js` faz · pílula = o que o Vue redesenha sozinho, sem nenhum `createElement`</sub>
+
+Nenhuma linha do `app.js` manda trocar o texto do botão ou criar um balão: o código só mexe em `messages` e `isSending`, e o Vue redesenha as partes do molde que usam esses dados. O diagrama de [Como o chat responde](#-como-o-chat-responde) mostra o outro lado, o que acontece dentro do `ai.js`.
+
+O molde de cada balão (`index.html`, linhas 67 a 72, com comentários):
+
+```html
+<section id="chat-messages" ref="chatMessagesRef" class="respostas" aria-live="polite">
+    <!-- um bloco para cada item de messages; a classe muda conforme quem enviou -->
+    <div v-for="msg in messages" :key="msg.id" :class="['message-group', msg.sender]">
+        <span class="message-label">{{ msg.label }}</span>
+        <div :class="['message', msg.sender]">{{ msg.text }}</div>
+    </div>
+</section>
+```
+
+E o que o `app.js` faz ao enviar (`handleSubmit`, linhas 61 a 95, com cortes e comentários):
+
+```js
+messages.value.push({ // a pergunta entra na lista e o v-for desenha o balão
+  id: `${Date.now()}-${Math.random()}`,
+  sender: "user",
+  label: "You:",
+  text
+});
+
+userInput.value = "";   // o v-model esvazia o campo
+isSending.value = true; // o botão vira "Pensando..." e tudo trava
+
+const loadingMessage = reactive({ // balão provisório, também reativo
+  id: `${Date.now()}-${Math.random()}`,
+  sender: "bot",
+  label: "Ecotech:",
+  text: "Pensando..."
+});
+messages.value.push(loadingMessage);
+
+try {
+  const reply = await sendToGemini(text); // o ai.js conversa com o Gemini
+  loadingMessage.text = reply;            // o mesmo balão troca de texto
+} catch (error) {
+  // ... mensagem de erro em português, no mesmo balão
+} finally {
+  isSending.value = false; // o botão volta a "Enviar"
+  // ... devolve o cursor ao campo e rola o chat
+}
+```
+
+**Onde o Vue não entra.** O `ai.js` (conversa com o Gemini), o `globo.js` (globo com globe.gl) e as páginas Natureza e Sobre não usam Vue. Do globo, o `app.js` só chama o `iniciarGlobo` no `onMounted` e recebe as perguntas dos cliques.
 
 ---
 

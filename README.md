@@ -36,6 +36,7 @@ O **EcoTech** é uma plataforma de educação ambiental: um chatbot com a IA do 
 -   [🧠 Como o Vue funciona no EcoTech](#-como-o-vue-funciona-no-ecotech)
 -   [🗞️ Notícias por continente](#️-notícias-por-continente)
 -   [👥 Time EcoTech](#-time-ecotech)
+-   [📸 Apresentação em sala](#-apresentação-em-sala)
 -   [⚙️ Tecnologias usadas](#️-tecnologias-usadas)
 -   [🚀 Como rodar](#-como-rodar)
 -   [🤝 Contribuindo](#-contribuindo)
@@ -411,6 +412,20 @@ Projeto acadêmico do 2º período de ADS da UNINASSAU Olinda, feito por 9 pesso
 </table>
 
 <sub>Os papéis vêm do histórico de commits da `main`.</sub>
+
+---
+
+## 📸 Apresentação em sala
+
+O time apresentou o EcoTech para a turma, com o chat e o globo rodando ao vivo na tela.
+
+<p align="center">
+  <img src="./assets/readme/apresentacao-slide.jpg" width="220" alt="Integrante do time apresentando o EcoTech para a turma, com o slide de apresentação do projeto na TV"/>
+  <img src="./assets/readme/apresentacao-demo.jpg" width="220" alt="Dois integrantes do time demonstrando o EcoTech ao vivo, com o globo do projeto na tela da TV"/>
+  <img src="./assets/readme/apresentacao-equipe.jpg" width="220" alt="Integrante do time com o professor da disciplina, após a apresentação do EcoTech"/>
+  <br/>
+  <sub>Apresentação do projeto para a turma</sub>
+</p>
 
 ---
 

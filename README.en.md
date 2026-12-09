@@ -36,6 +36,7 @@
 -   [🧠 How Vue works in EcoTech](#-how-vue-works-in-ecotech)
 -   [🗞️ News by continent](#️-news-by-continent)
 -   [👥 EcoTech team](#-ecotech-team)
+-   [📸 Classroom presentation](#-classroom-presentation)
 -   [⚙️ Technologies used](#️-technologies-used)
 -   [🚀 How to run](#-how-to-run)
 -   [🤝 Contributing](#-contributing)
@@ -413,6 +414,20 @@ A 2nd-semester ADS academic project at UNINASSAU Olinda, built by 9 people. Each
 </table>
 
 <sub>Roles come from the commit history of `main`.</sub>
+
+---
+
+## 📸 Classroom presentation
+
+The team presented EcoTech to the class, with the chat and the globe running live on screen.
+
+<p align="center">
+  <img src="./assets/readme/apresentacao-slide.jpg" width="220" alt="Team member presenting EcoTech to the class, with the project's presentation slide on the TV"/>
+  <img src="./assets/readme/apresentacao-demo.jpg" width="220" alt="Two team members demonstrating EcoTech live, with the project's globe on the TV screen"/>
+  <img src="./assets/readme/apresentacao-equipe.jpg" width="220" alt="Team member with the course professor, after the EcoTech presentation"/>
+  <br/>
+  <sub>Presenting the project to the class</sub>
+</p>
 
 ---
 

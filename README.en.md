@@ -29,6 +29,7 @@
 -   [🗂️ Project Structure](#️-project-structure)
 -   [🗂️ Project Structure - tree](#️-project-structure---tree)
 -   [🎓 Two courses, one project](#-two-courses-one-project)
+-   [🖥️ Demo](#️-demo)
 -   [🙋 Persona: who uses EcoTech](#-persona-who-uses-ecotech)
 -   [🌍 Pages and globe](#-pages-and-globe)
 -   [💬 How the chat answers](#-how-the-chat-answers)
@@ -119,6 +120,24 @@ EcoTech meets the requirements of two 2nd-semester courses of Systems Analysis a
 | Front End Frameworks                                                                                                                        | Alamy   | A website with a ChatBot, built with any framework        | The home page chat is built with [Vue 3](https://vuejs.org/) in `assets/js/app.js`: reactive messages, a button locked while the AI thinks and sample questions |
 
 <sub>The globe and the fonts also come from the internet (through a CDN), but the API the code consumes and handles is Gemini.</sub>
+
+---
+
+## 🖥️ Demo
+
+The home page brings the AI chat and the interactive 3D globe together, at any screen size.
+
+<p align="center">
+  <img src="./assets/readme/demo-desktop.png" width="800" alt="EcoTech home page on desktop, with the chat and the interactive 3D globe side by side"/>
+  <br/>
+  <sub>Desktop version</sub>
+</p>
+
+<p align="center">
+  <img src="./assets/readme/demo-mobile.png" width="390" alt="EcoTech home page on mobile, with the chat and the 3D globe stacked in one column"/>
+  <br/>
+  <sub>Mobile version (390 px)</sub>
+</p>
 
 ---
 

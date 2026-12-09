@@ -29,6 +29,7 @@ O **EcoTech** é uma plataforma de educação ambiental: um chatbot com a IA do 
 -   [🗂️ Estrutura do Projeto](#️-estrutura-do-projeto)
 -   [🗂️ Estrutura do Projeto - tree](#️-estrutura-do-projeto---tree)
 -   [🎓 Duas disciplinas, um projeto](#-duas-disciplinas-um-projeto)
+-   [🖥️ Demonstração](#️-demonstração)
 -   [🙋 Persona: quem usa o EcoTech](#-persona-quem-usa-o-ecotech)
 -   [🌍 Páginas e globo](#-páginas-e-globo)
 -   [💬 Como o chat responde](#-como-o-chat-responde)
@@ -119,6 +120,24 @@ O EcoTech atende duas disciplinas do 2º período de Análise e Desenvolvimento 
 | Front End Frameworks                                                                                       | Alamy     | Um site com ChatBot, feito com qualquer framework        | O chat da página inicial é feito com [Vue 3](https://vuejs.org/) em `assets/js/app.js`: mensagens reativas, botão travado enquanto a IA pensa e perguntas de exemplo |
 
 <sub>O globo e as fontes também vêm da internet (por CDN), mas a API que o código consome e trata é a do Gemini.</sub>
+
+---
+
+## 🖥️ Demonstração
+
+A página inicial reúne o chat com a IA e o globo 3D interativo, em qualquer tamanho de tela.
+
+<p align="center">
+  <img src="./assets/readme/demo-desktop.png" width="800" alt="Tela inicial do EcoTech no computador, com o chat e o globo 3D interativo lado a lado"/>
+  <br/>
+  <sub>Versão desktop</sub>
+</p>
+
+<p align="center">
+  <img src="./assets/readme/demo-mobile.png" width="390" alt="Tela inicial do EcoTech no celular, com o chat e o globo 3D empilhados em uma coluna"/>
+  <br/>
+  <sub>Versão mobile (390 px)</sub>
+</p>
 
 ---
 
